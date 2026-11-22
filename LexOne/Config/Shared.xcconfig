@@ -1,0 +1,13 @@
+// Shared.xcconfig
+//
+// Build settings shared by LexAyuda.xcconfig, which `#include`s this one.
+//
+// Kept deliberately minimal — we don't want to shadow working values in
+// project.pbxproj. Only add settings here that are genuinely shared and
+// should be source-controlled in xcconfig form rather than in the pbxproj.
+
+// Swift optimization level is inherited from build configuration (Debug/Release).
+// Device family, deployment target, code signing identity, etc. stay in pbxproj.
+
+// Placeholder so tooling recognizes this as a non-empty xcconfig.
+SHARED_XCCONFIG_LOADED = YES

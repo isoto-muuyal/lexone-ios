@@ -1,0 +1,10 @@
+# fastlane / build artifacts
+fastlane/report.xml
+fastlane/README.md
+fastlane/test_output
+*.ipa
+*.dSYM.zip
+*.p8
+vendor/bundle
+.DS_Store
+xcuserdata/

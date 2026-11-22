@@ -1,0 +1,23 @@
+// LexAyuda.xcconfig
+//
+// Lawyer brand overlay for the LexAyuda target.
+// Assign this as the xcconfig file for the LexAyuda target's build
+// configurations (Debug + Release) in Xcode.
+//
+// Not currently assigned in the project; build settings live in project.pbxproj.
+
+#include "Shared.xcconfig"
+
+// App identity
+PRODUCT_NAME = LexAyuda
+PRODUCT_BUNDLE_IDENTIFIER = com.app.lexayuda
+
+// Asset catalog — points at the LexAyuda-specific icon set (navy/gold column).
+ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon-Lex
+
+// Flip the Brand.swift / Config.swift branches for this target.
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = $(inherited) LEXAYUDA
+
+// Optional: bump display name separately from product name if desired.
+// By default iOS uses CFBundleDisplayName in Info.plist; with a LexAyuda
+// Info.plist variant (see Phase B step 2) you can set display name there.

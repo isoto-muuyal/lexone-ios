@@ -1,11 +1,13 @@
 # Uncomment the next line to define a global platform for your project
-# platform :ios, '12.0'
+platform :ios, '16.0'
 
-target 'Tudo' do
+project 'LexOne.xcodeproj'
+
+target 'LexAyuda' do
   # Comment the next line if you don't want to use dynamic frameworks
   use_frameworks!
 
-  # Pods for Tudo
+  # Pods for LexAyuda
 
   pod 'Alamofire'
   pod 'IQKeyboardManagerSwift'
@@ -35,5 +37,13 @@ target 'Tudo' do
   pod 'SwiftyGif'
   pod 'Google-Mobile-Ads-SDK'
   pod 'iRecordView'
+
+post_install do |installer|
+  installer.pods_project.targets.each do |target|
+    target.build_configurations.each do |config|
+      config.build_settings["IPHONEOS_DEPLOYMENT_TARGET"] = "16.0"
+    end
+  end
+end
 
 end
