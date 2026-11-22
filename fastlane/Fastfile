@@ -1,6 +1,6 @@
 default_platform(:ios)
 
-APP_IDENTIFIER = "com.app.lexayuda"
+APP_IDENTIFIER = "com.lexayuda.app"
 
 platform :ios do
   desc "Build and upload to TestFlight (Internal Testing)"

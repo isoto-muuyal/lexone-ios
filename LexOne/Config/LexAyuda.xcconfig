@@ -10,7 +10,7 @@
 
 // App identity
 PRODUCT_NAME = LexAyuda
-PRODUCT_BUNDLE_IDENTIFIER = com.app.lexayuda
+PRODUCT_BUNDLE_IDENTIFIER = com.lexayuda.app
 
 // Asset catalog — points at the LexAyuda-specific icon set (navy/gold column).
 ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon-Lex
