@@ -33,3 +33,4 @@ See [INFRA.md](./INFRA.md) for every external/managed service this project depen
 
 ## Deploy
 - `.github/workflows/deploy.yml` builds `web` and `api` images, pushes to **AWS ECR** (not GHCR), and deploys each to its own folder on the EC2 box (`/home/ubuntu/apps/lexone-api/`, `/home/ubuntu/apps/lexone-web/`) via `deploy/lexone-api/docker-compose.yml` / `deploy/lexone-web/docker-compose.yml`. The API container persists uploaded case documents in a named volume (`api_documents` → `/app/src/public/documents`). Full infra details in [INFRA.md](./INFRA.md).
+- `.github/workflows/deploy.yml` now also builds and deploy ios version to testflight
