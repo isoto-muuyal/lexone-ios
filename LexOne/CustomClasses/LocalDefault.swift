@@ -81,8 +81,10 @@ class LocalDefault: NSObject {
     func setLocation(current: Bool){
         UserDefaults.standard.set(current, forKey: "instant_location")
     }
+    // Never nil: callers force-unwrap this, and the value is missing whenever
+    // the appdefaults call fails. Default to manual (non-GPS) location.
     func isLiveTrack() -> Bool? {
-        return UserDefaults.standard.value(forKey: "instant_location") as? Bool
+        return (UserDefaults.standard.value(forKey: "instant_location") as? Bool) ?? false
     }
     //NOTIFICATION TOKEN
     func setNotification(redirection_id: String,type:String){

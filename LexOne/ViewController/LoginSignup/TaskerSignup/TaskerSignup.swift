@@ -209,22 +209,6 @@ class TaskerSignup: UIViewController,UITextFieldDelegate,FUIAuthDelegate,CLLocat
     func authUI(_ authUI: FUIAuth, didSignInWith authDataResult: AuthDataResult?, url: URL?, error: Error?) {
     }
     
-    @IBAction func locationBtnTapped(_ sender: Any) {
-        if LocalDefault.shared.isLiveTrack() ?? false {
-            if LocalDefault.shared.isLiveTrack()! {
-                self.getLocationPermission()
-            }
-        }else{
-            let locationObj = LocationPage()
-            locationObj.selectedLocation = self.locationTF.text!
-            locationObj.modalPresentationStyle = .fullScreen
-            locationObj.didSelectedLocation = { location in
-                self.locationTF.text = location
-            }
-            self.navigationController?.present(locationObj, animated: true, completion: nil)
-        }
-    }
-    
     //signup button action
     @IBAction func signupBtnTapped(_ sender: Any) {
         if self.nameTF.isEmptyValue() {
@@ -271,7 +255,7 @@ class TaskerSignup: UIViewController,UITextFieldDelegate,FUIAuthDelegate,CLLocat
         requestDict.setValue(LocalDefault.shared.FCM(), forKey: "device_token")
         requestDict.setValue(Utility.shared.languageCode(), forKey: "language_type")
 
-        if LocalDefault.shared.isLiveTrack()!{
+        if LocalDefault.shared.isLiveTrack() ?? false {
             requestDict.setValue(self.lat, forKey: "lat")
             requestDict.setValue(self.lon, forKey: "lon")
         }
