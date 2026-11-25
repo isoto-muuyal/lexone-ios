@@ -94,12 +94,8 @@ class TabBarClass: UITabBarController,UITabBarControllerDelegate {
             do{
                 let jsonDecoder = JSONDecoder()
                 let profile = try jsonDecoder.decode(ProfileModel.self, from: LocalDefault.shared.userInfo()!)
-                if profile.payment_verified == "false"{
-                    Utility.shared.showToast(msg: "payment_details_pending")
-                    if tabBarController.selectedIndex == 1 {
-                        tabBarController.selectedIndex = 0
-                    }
-                }else if profile.profile_verified == "false"{
+                // Pending payout details are not a blocker; only admin approval is.
+                if profile.profile_verified == "false"{
                     Utility.shared.showToast(msg: "waiting_for_admin_approval")
                     if tabBarController.selectedIndex == 1 {
                         tabBarController.selectedIndex = 0

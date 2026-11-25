@@ -41,6 +41,8 @@ let SITE_URL = "https://lex-one.online"
 let SOCKET_URL = "https://ws.lex-one.online"
 let UPLOAD_BASE_URL = "https://api.lex-one.online/api/v1/"
 let API_BASE_URL = "https://api.lex-one.online/api/v1/"
+// Web API (calendar, clients, cases). Same JWT as the mobile API.
+let WEB_API_BASE_URL = "https://api.lex-one.online/web/api/v1/"
 
 //Sub api
 let CATEGORIES_API = "categories"
@@ -97,6 +99,7 @@ let TASKER_CONTACT_API = "tasker/contactus"
 let TASKER_CHANGE_PASSWORD = "tasker/resetpassword"
 let TASKER_PICTURE_UPLOAD = "tasker/profileupload"
 let TASKER_DASHBOARD_API = "tasker/dashboard"
+let TASKER_APPOINTMENTS_API = "tasker/appointments" // web API, see WEB_API_BASE_URL
 let MEDIA_UPLOAD_API = "tasker/mediaupload"
 let GET_MEDIA_API = "tasker/media"
 let DELETE_MEDIA_API = "tasker/deletemedia"

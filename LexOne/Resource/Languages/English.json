@@ -98,6 +98,8 @@
     "dashboard": "Dashboard",
     "earns": "Earns",
     "upcoming_task": "Upcoming Matters",
+    "upcoming_activities": "Upcoming activities",
+    "no_upcoming_activities": "No upcoming activities",
     "become_a": "Become a",
     "weekly": "Weekly",
     "monthly": "Monthly",

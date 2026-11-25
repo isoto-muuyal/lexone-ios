@@ -40,6 +40,12 @@ class TaskerDashboard: UIViewController,GADBannerViewDelegate,CLLocationManagerD
     var upcomings:[Upcoming]?
     var isUpdate = true
     let UPDATE_INTERVAL = 5.0
+
+    // Upcoming activities (calendar appointments) card
+    let activitiesCard = MDCCard()
+    var activitiesShiftedViews: [(view: UIView, originalY: CGFloat)] = []
+    static let ACTIVITIES_MAX_ITEMS = 3
+    static let ACTIVITIES_DAYS_AHEAD = 30
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -116,6 +122,7 @@ class TaskerDashboard: UIViewController,GADBannerViewDelegate,CLLocationManagerD
         self.loader.startAnimating()
         self.getDetails()
         self.containerScrollView.contentInsetAdjustmentBehavior = .never
+        self.setupActivitiesCard()
         self.addPullDownRefresh()
         self.checkRTL()
         Utility.shared.updateDeviceToken()
@@ -163,14 +170,11 @@ class TaskerDashboard: UIViewController,GADBannerViewDelegate,CLLocationManagerD
             let jsonDecoder = JSONDecoder()
             let profile = try jsonDecoder.decode(ProfileModel.self, from: LocalDefault.shared.userInfo()!)
             self.paymentBtn.isHidden = true
-            
-            if profile.payment_verified == "false"{
-                self.paymentBtn.isHidden = false
-                self.waitTitleLbl.config(color: TEXT_BLACK_COLOR!, font: headBold, align: .center, text: "payment_details")
-                self.waitingDesLbl.config(color: TEXT_BLACK_COLOR!, font: subReg, align: .center, text: "add_payment_hint")
-                self.waitingView.isHidden = false
-                self.containerScrollView.isScrollEnabled = false
-            }else if profile.profile_verified == "false"{
+
+            // Missing payout (Stripe) details no longer block the lawyer. They are
+            // only needed to receive online payments and stay editable from
+            // Account Settings > Manage payment.
+            if profile.profile_verified == "false"{
                 self.waitTitleLbl.config(color: TEXT_BLACK_COLOR!, font: headBold, align: .center, text: "waiting_for_admin_approval")
                 self.waitingDesLbl.config(color: TEXT_BLACK_COLOR!, font: subReg, align: .center, text: "waiting_des")
                 self.waitingView.isHidden = false
@@ -223,6 +227,7 @@ class TaskerDashboard: UIViewController,GADBannerViewDelegate,CLLocationManagerD
     
     //get details
     func getDetails()  {
+        self.getUpcomingActivities()
         if Utility.shared.isConnectedToNetwork(){
             let Obj = BaseAPI()
             Obj.getDetails(subURl: "\(TASKER_DASHBOARD_API)/\(LocalDefault.shared.userID()!)", onSuccess: {response in
@@ -621,5 +626,168 @@ class TaskerDashboard: UIViewController,GADBannerViewDelegate,CLLocationManagerD
                                             }
                                         }
                                     })
+    }
+}
+
+//MARK: Upcoming activities (from the lawyer calendar)
+struct UpcomingActivity: Decodable {
+    let appointment_id: String?
+    let title: String?
+    let client_name: String?
+    let start_at: String?
+    let type: String?
+    let location: String?
+}
+
+struct UpcomingActivitiesResponse: Decodable {
+    let status_code: Int?
+    let appointments: [UpcomingActivity]?
+}
+
+extension TaskerDashboard {
+    private static let isoWithFraction: ISO8601DateFormatter = {
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        return formatter
+    }()
+    private static let isoPlain = ISO8601DateFormatter()
+
+    private func localized(_ key: String, fallback: String) -> String {
+        return (Utility.shared.Json().value(forKey: key) as? String) ?? fallback
+    }
+
+    private func parseDate(_ value: String?) -> Date? {
+        guard let value = value else { return nil }
+        return TaskerDashboard.isoWithFraction.date(from: value) ?? TaskerDashboard.isoPlain.date(from: value)
+    }
+
+    /// Inserts the card at the top of the scroll content and remembers the
+    /// original position of every xib view so they can be pushed down below it.
+    func setupActivitiesCard() {
+        self.activitiesShiftedViews = self.containerScrollView.subviews
+            .filter { $0 !== self.waitingView && $0.frame.origin.y >= 0 }
+            .map { (view: $0, originalY: $0.frame.origin.y) }
+        self.activitiesCard.elevation(radius: 15.0)
+        self.activitiesCard.backgroundColor = BACKGROUND_COLOR
+        self.containerScrollView.addSubview(self.activitiesCard)
+        self.containerScrollView.bringSubviewToFront(self.waitingView)
+        self.renderActivities(nil)
+    }
+
+    func getUpcomingActivities() {
+        guard let userID = LocalDefault.shared.userID() else { return }
+        let now = Date()
+        let until = Calendar.current.date(byAdding: .day, value: TaskerDashboard.ACTIVITIES_DAYS_AHEAD, to: now) ?? now
+        let query = [
+            "from": TaskerDashboard.isoPlain.string(from: now),
+            "to": TaskerDashboard.isoPlain.string(from: until),
+            "status": "scheduled",
+        ]
+        BaseAPI().getWebDetails(subURl: "\(TASKER_APPOINTMENTS_API)/\(userID)", query: query) { [weak self] result in
+            guard let self = self else { return }
+            switch result {
+            case .success(let data):
+                do {
+                    let model = try JSONDecoder().decode(UpcomingActivitiesResponse.self, from: data)
+                    if model.status_code == 200 {
+                        self.renderActivities(Array((model.appointments ?? []).prefix(TaskerDashboard.ACTIVITIES_MAX_ITEMS)))
+                    } else {
+                        print("Upcoming activities status \(model.status_code ?? -1)")
+                        self.renderActivities([])
+                    }
+                } catch {
+                    print("Upcoming activities decode error: \(error)")
+                    self.renderActivities([])
+                }
+            case .failure:
+                self.renderActivities([])
+            }
+        }
+    }
+
+    /// nil = still loading, [] = nothing scheduled.
+    func renderActivities(_ activities: [UpcomingActivity]?) {
+        self.activitiesCard.subviews.forEach { $0.removeFromSuperview() }
+        let width = FULL_WIDTH - 30
+        let rowHeight: CGFloat = 54
+        let headerHeight: CGFloat = 45
+        var labels: [UILabel] = []
+
+        let titleLbl = UILabel()
+        titleLbl.config(color: TEXT_BLACK_COLOR!, font: subBold, align: .left, text: "")
+        titleLbl.text = localized("upcoming_activities", fallback: "Upcoming activities")
+        titleLbl.frame = CGRect(x: 15, y: 10, width: width - 30, height: 25)
+        self.activitiesCard.addSubview(titleLbl)
+        labels.append(titleLbl)
+
+        var height = headerHeight
+        if let activities = activities, !activities.isEmpty {
+            let dayFormatter = DateFormatter()
+            dayFormatter.locale = Locale(identifier: Utility.shared.languageCode())
+            dayFormatter.setLocalizedDateFormatFromTemplate("EEEdMMM")
+            let timeFormatter = DateFormatter()
+            timeFormatter.locale = dayFormatter.locale
+            timeFormatter.timeStyle = .short
+
+            for activity in activities {
+                let date = parseDate(activity.start_at)
+
+                let dot = UIView(frame: CGRect(x: 15, y: height + 10, width: 8, height: 8))
+                dot.backgroundColor = PRIMARY_COLOR
+                dot.radius(value: 4)
+                self.activitiesCard.addSubview(dot)
+
+                let nameLbl = UILabel()
+                nameLbl.config(color: TEXT_BLACK_COLOR!, font: subReg, align: .left, text: "")
+                let client = (activity.client_name ?? "").isEmpty ? "" : " · \(activity.client_name!)"
+                nameLbl.text = "\(activity.title ?? "")\(client)"
+                nameLbl.frame = CGRect(x: 32, y: height, width: width - 47, height: 24)
+                self.activitiesCard.addSubview(nameLbl)
+
+                let whenLbl = UILabel()
+                whenLbl.config(color: TEXT_LITE_COLOR!, font: smallReg, align: .left, text: "")
+                if let date = date {
+                    whenLbl.text = "\(dayFormatter.string(from: date)) · \(timeFormatter.string(from: date))"
+                }
+                if let location = activity.location, !location.isEmpty {
+                    whenLbl.text = "\(whenLbl.text ?? "") · \(location)"
+                }
+                whenLbl.frame = CGRect(x: 32, y: height + 24, width: width - 47, height: 20)
+                self.activitiesCard.addSubview(whenLbl)
+
+                labels.append(contentsOf: [nameLbl, whenLbl])
+                height += rowHeight
+            }
+        } else {
+            let emptyLbl = UILabel()
+            emptyLbl.config(color: TEXT_LITE_COLOR!, font: smallReg, align: .left, text: "")
+            emptyLbl.text = activities == nil ? "…" : localized("no_upcoming_activities", fallback: "No upcoming activities")
+            emptyLbl.frame = CGRect(x: 15, y: height, width: width - 30, height: 24)
+            self.activitiesCard.addSubview(emptyLbl)
+            labels.append(emptyLbl)
+            height += 34
+        }
+        height += 6
+
+        if Utility.shared.isRTL() {
+            labels.forEach {
+                $0.transform = CGAffineTransform(scaleX: -1, y: 1)
+                $0.textAlignment = .right
+            }
+        }
+        self.layoutActivitiesCard(height: height)
+    }
+
+    private func layoutActivitiesCard(height: CGFloat) {
+        let top: CGFloat = 10
+        self.activitiesCard.frame = CGRect(x: 15, y: top, width: FULL_WIDTH - 30, height: height)
+        let offset = top + height + 5
+        var maxY: CGFloat = 0
+        for item in self.activitiesShiftedViews {
+            item.view.frame.origin.y = item.originalY + offset
+            if !item.view.isHidden { maxY = max(maxY, item.view.frame.maxY) }
+        }
+        let contentHeight = max(self.containerScrollView.contentSize.height, maxY + 20)
+        self.containerScrollView.contentSize = CGSize(width: FULL_WIDTH, height: contentHeight)
     }
 }

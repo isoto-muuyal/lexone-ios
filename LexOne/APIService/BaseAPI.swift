@@ -393,6 +393,38 @@ class BaseAPI: NSObject {
         return headers
     }
     
+    /// GET against the web API (WEB_API_BASE_URL). Unlike getDetails, a 401
+    /// here does NOT deactivate/log out the user: these endpoints back optional
+    /// widgets, so callers just get a failure and can hide the widget.
+    public func getWebDetails(subURl: String, query: [String: String] = [:], onComplete: @escaping (Result<Data, Error>) -> Void) {
+        guard var components = URLComponents(string: WEB_API_BASE_URL + subURl) else {
+            onComplete(.failure(URLError(.badURL)))
+            return
+        }
+        if !query.isEmpty {
+            components.queryItems = query.map { URLQueryItem(name: $0.key, value: $0.value) }
+        }
+        guard let url = components.url else {
+            onComplete(.failure(URLError(.badURL)))
+            return
+        }
+        var headers: HTTPHeaders = ["Accept-Language": Utility.shared.languageCode()]
+        if let token = LocalDefault.shared.accessToken() {
+            headers.add(name: "Authorization", value: token)
+        }
+        AF.request(url, method: .get, headers: headers)
+            .validate(statusCode: 200..<300)
+            .responseData { response in
+                switch response.result {
+                case .success(let data):
+                    onComplete(.success(data))
+                case .failure(let error):
+                    print("WEB API ERROR \(url): \(error.localizedDescription)")
+                    onComplete(.failure(error))
+                }
+            }
+    }
+
     public func getLocation(destinationCoordination:CLLocationCoordinate2D,pickupCoordination:CLLocationCoordinate2D,  onSuccess success: @escaping (AFDataResponse<Any>) -> Void , onProgress progress: @escaping (_ value: Progress?) -> Void) {
         
         let GetBaseUrl = URL(string: "https://maps.googleapis.com/maps/api/directions/json?origin=\(pickupCoordination.latitude),\(pickupCoordination.longitude)&destination=\(destinationCoordination.latitude),\(destinationCoordination.longitude)&sensor=false&key=\(GOOGLE_API_KEY)&mode=driving")!
