@@ -31,7 +31,8 @@ let GIPHY_API_KEY = "or4yESJhLlDX0DHe65nAZxtYps4Ve5EM"
 
 //MARK: GOOGLE
 //let GOOGLE_CLIENT_ID = "610091747012-7jguv879crevv01burvrrolsns1tp4k3.apps.googleusercontent.com"
-let GOOGLE_CLIENT_ID = "147587016825-gchva1rms6a9g2rujnk0og72npq73ohu.apps.googleusercontent.com"
+// Single source of truth: GIDClientID in LexAyuda-Info.plist (= CLIENT_ID from GoogleService-Info.plist).
+let GOOGLE_CLIENT_ID: String = (Bundle.main.object(forInfoDictionaryKey: "GIDClientID") as? String) ?? ""
 let GOOGLE_API_KEY = "AIzaSyCzjAg3-EaZC9AUwmfn1uxJ2rptBHBYhIU"
 let BANNER_ID = "ca-app-pub-7920879304162528~1162885652"
 let ADD_ON = false

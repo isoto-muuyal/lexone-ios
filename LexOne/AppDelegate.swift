@@ -191,7 +191,8 @@ extension AppDelegate{
     func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
         let FIRAUTH = Auth.auth()
 //        FIRAUTH.languageCode = "sv"
-        FIRAUTH.setAPNSToken(deviceToken, type: AuthAPNSTokenType.prod)
+        // .unknown lets Firebase pick sandbox (Xcode debug) vs prod (TestFlight/App Store)
+        FIRAUTH.setAPNSToken(deviceToken, type: AuthAPNSTokenType.unknown)
 //        FIRAUTH.setAPNSToken(deviceToken, type: AuthAPNSTokenType.sandbox)
         Messaging.messaging().apnsToken = deviceToken
         self.deviceTokenString = deviceToken.hexString
