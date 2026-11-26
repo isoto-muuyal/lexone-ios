@@ -11,7 +11,7 @@
 			<string>google-reversed-client-id</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>com.googleusercontent.apps.147587016825-a8h2ciq1i6ffr7g0f9uq63heaifajvb2</string>
+				<string>com.googleusercontent.apps.147587016825-q6vbk3njui0hnegsaima1q6c0co4n30o</string>
 			</array>
 		</dict>
 		<dict>
@@ -21,7 +21,7 @@
 			<string>firebase-encoded-app-id</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>app-1-147587016825-ios-8d4de436f51570078f8ca8</string>
+				<string>app-1-147587016825-ios-653523f5bfbfa7058f8ca8</string>
 			</array>
 		</dict>
 	</array>
@@ -36,7 +36,7 @@
 	<key>GADApplicationIdentifier</key>
 	<string>ca-app-pub-3940256099942544~1458002511</string>
 	<key>GIDClientID</key>
-	<string>147587016825-a8h2ciq1i6ffr7g0f9uq63heaifajvb2.apps.googleusercontent.com</string>
+	<string>147587016825-q6vbk3njui0hnegsaima1q6c0co4n30o.apps.googleusercontent.com</string>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>googlechromes</string>

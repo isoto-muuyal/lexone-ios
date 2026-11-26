@@ -200,6 +200,11 @@ class TaskerSignup: UIViewController,UITextFieldDelegate,FUIAuthDelegate,CLLocat
     }
     //phone number delegate
     func authUI(_ authUI: FUIAuth, didSignInWith authDataResult: AuthDataResult?, error: Error?) {
+        if let error = error as NSError? {
+            // FirebaseUI only shows a generic message; log the real cause.
+            let underlying = error.userInfo[NSUnderlyingErrorKey] as? NSError
+            print("PHONE AUTH ERROR code=\(error.code) \(error.localizedDescription) underlying=\(underlying?.code ?? 0) \(underlying?.userInfo ?? [:])")
+        }
         if authDataResult?.user != nil{
             self.phoneTF.text = authDataResult?.user.phoneNumber
         }
