@@ -61,7 +61,7 @@ final class AgentChatPage: UIViewController {
         case user(String)
         case agent(String)
         case lawyer(AgentLawyer)
-        case typing
+        case typing(String)
     }
 
     /// Optional first message (typed on Home); sent automatically on open.
@@ -221,7 +221,7 @@ final class AgentChatPage: UIViewController {
         let history = self.conversationHistory()
         self.isLoading = true
         self.sendButton.isEnabled = false
-        self.append([.user(text), .typing])
+        self.append([.user(text), .typing(self.thinkingText(isFirst: !history.contains(where: { $0["role"] == "user" })))])
 
         let body: [String: Any] = [
             "message": text,
@@ -276,6 +276,18 @@ final class AgentChatPage: UIViewController {
         return profile.location ?? ""
     }
 
+    /// First request: longer wait message. Later ones: short, picked at random.
+    private func thinkingText(isFirst: Bool) -> String {
+        if isFirst {
+            return Utility.shared.localized("agent_thinking_first", fallback: "Pensando en la mejor opción, espera...")
+        }
+        let options = [
+            Utility.shared.localized("agent_thinking", fallback: "Pensando..."),
+            Utility.shared.localized("agent_searching", fallback: "Buscando..."),
+        ]
+        return options.randomElement() ?? options[0]
+    }
+
     private func errorText() -> String {
         return Utility.shared.localized("agent_error",
             fallback: "No pude procesar tu mensaje en este momento. Intenta de nuevo.")
@@ -312,9 +324,9 @@ extension AgentChatPage: UITableViewDataSource, UITableViewDelegate {
             let cell = tableView.dequeueReusableCell(withIdentifier: AgentMessageCell.reuseID, for: indexPath) as! AgentMessageCell
             cell.configure(text: text, fromUser: false)
             return cell
-        case .typing:
+        case .typing(let text):
             let cell = tableView.dequeueReusableCell(withIdentifier: AgentMessageCell.reuseID, for: indexPath) as! AgentMessageCell
-            cell.configure(text: Utility.shared.localized("agent_thinking", fallback: "Buscando abogados…"), fromUser: false)
+            cell.configure(text: text, fromUser: false)
             return cell
         case .lawyer(let lawyer):
             let cell = tableView.dequeueReusableCell(withIdentifier: AgentLawyerCell.reuseID, for: indexPath) as! AgentLawyerCell
