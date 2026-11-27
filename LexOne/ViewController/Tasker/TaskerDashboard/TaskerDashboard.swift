@@ -652,10 +652,6 @@ extension TaskerDashboard {
     }()
     private static let isoPlain = ISO8601DateFormatter()
 
-    private func localized(_ key: String, fallback: String) -> String {
-        return (Utility.shared.Json().value(forKey: key) as? String) ?? fallback
-    }
-
     private func parseDate(_ value: String?) -> Date? {
         guard let value = value else { return nil }
         return TaskerDashboard.isoWithFraction.date(from: value) ?? TaskerDashboard.isoPlain.date(from: value)
@@ -715,7 +711,7 @@ extension TaskerDashboard {
 
         let titleLbl = UILabel()
         titleLbl.config(color: TEXT_BLACK_COLOR!, font: subBold, align: .left, text: "")
-        titleLbl.text = localized("upcoming_activities", fallback: "Upcoming activities")
+        titleLbl.text = Utility.shared.localized("upcoming_activities", fallback: "Upcoming activities")
         titleLbl.frame = CGRect(x: 15, y: 10, width: width - 30, height: 25)
         self.activitiesCard.addSubview(titleLbl)
         labels.append(titleLbl)
@@ -761,7 +757,7 @@ extension TaskerDashboard {
         } else {
             let emptyLbl = UILabel()
             emptyLbl.config(color: TEXT_LITE_COLOR!, font: smallReg, align: .left, text: "")
-            emptyLbl.text = activities == nil ? "…" : localized("no_upcoming_activities", fallback: "No upcoming activities")
+            emptyLbl.text = activities == nil ? "…" : Utility.shared.localized("no_upcoming_activities", fallback: "No upcoming activities")
             emptyLbl.frame = CGRect(x: 15, y: height, width: width - 30, height: 24)
             self.activitiesCard.addSubview(emptyLbl)
             labels.append(emptyLbl)

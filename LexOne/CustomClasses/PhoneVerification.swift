@@ -26,16 +26,16 @@ final class PhoneVerification {
 
     private func askPhoneNumber(from presenter: UIViewController, prefill: String, completion: @escaping (AuthDataResult) -> Void) {
         let alert = UIAlertController(
-            title: text("mobile_number", fallback: "Mobile number"),
-            message: text("phone_verification_hint", fallback: "Include the country code, e.g. +52 614 123 4567"),
+            title: Utility.shared.localized("mobile_number", fallback: "Mobile number"),
+            message: Utility.shared.localized("phone_verification_hint", fallback: "Include the country code, e.g. +52 614 123 4567"),
             preferredStyle: .alert)
         alert.addTextField { field in
             field.keyboardType = .phonePad
             field.textContentType = .telephoneNumber
             field.text = prefill
         }
-        alert.addAction(UIAlertAction(title: text("cancel", fallback: "Cancel"), style: .cancel))
-        alert.addAction(UIAlertAction(title: text("send_code", fallback: "Send code"), style: .default) { [weak self, weak presenter] _ in
+        alert.addAction(UIAlertAction(title: Utility.shared.localized("cancel", fallback: "Cancel"), style: .cancel))
+        alert.addAction(UIAlertAction(title: Utility.shared.localized("send_code", fallback: "Send code"), style: .default) { [weak self, weak presenter] _ in
             guard let self = self, let presenter = presenter else { return }
             let raw = alert.textFields?.first?.text ?? ""
             let phone = "+" + raw.filter { $0.isNumber }
@@ -62,15 +62,15 @@ final class PhoneVerification {
 
     private func askCode(phone: String, verificationID: String, from presenter: UIViewController, completion: @escaping (AuthDataResult) -> Void) {
         let alert = UIAlertController(
-            title: text("verification_code", fallback: "Verification code"),
+            title: Utility.shared.localized("verification_code", fallback: "Verification code"),
             message: phone,
             preferredStyle: .alert)
         alert.addTextField { field in
             field.keyboardType = .numberPad
             field.textContentType = .oneTimeCode
         }
-        alert.addAction(UIAlertAction(title: text("cancel", fallback: "Cancel"), style: .cancel))
-        alert.addAction(UIAlertAction(title: text("verify", fallback: "Verify"), style: .default) { [weak self, weak presenter] _ in
+        alert.addAction(UIAlertAction(title: Utility.shared.localized("cancel", fallback: "Cancel"), style: .cancel))
+        alert.addAction(UIAlertAction(title: Utility.shared.localized("verify", fallback: "Verify"), style: .default) { [weak self, weak presenter] _ in
             guard let self = self, let presenter = presenter else { return }
             let code = (alert.textFields?.first?.text ?? "").filter { $0.isNumber }
             let credential = PhoneAuthProvider.provider().credential(withVerificationID: verificationID, verificationCode: code)
@@ -98,13 +98,9 @@ final class PhoneVerification {
         let underlying = nsError.userInfo[NSUnderlyingErrorKey] as? NSError
         print("PHONE AUTH ERROR step=\(step) code=\(nsError.code) \(nsError.localizedDescription) underlying=\(underlying?.code ?? 0) \(underlying?.userInfo ?? [:])")
 
-        let alert = UIAlertController(title: text("alert", fallback: "Alert"), message: nsError.localizedDescription, preferredStyle: .alert)
-        alert.addAction(UIAlertAction(title: text("cancel", fallback: "Cancel"), style: .cancel))
-        alert.addAction(UIAlertAction(title: text("try_again", fallback: "Try again"), style: .default) { _ in retry() })
+        let alert = UIAlertController(title: Utility.shared.localized("alert", fallback: "Alert"), message: nsError.localizedDescription, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: Utility.shared.localized("cancel", fallback: "Cancel"), style: .cancel))
+        alert.addAction(UIAlertAction(title: Utility.shared.localized("try_again", fallback: "Try again"), style: .default) { _ in retry() })
         presenter.present(alert, animated: true)
-    }
-
-    private func text(_ key: String, fallback: String) -> String {
-        return (Utility.shared.Json().value(forKey: key) as? String) ?? fallback
     }
 }

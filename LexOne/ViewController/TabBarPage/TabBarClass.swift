@@ -10,7 +10,6 @@ import UIKit
 
 class TabBarClass: UITabBarController,UITabBarControllerDelegate {
     
-    let categoryObj = CategoryPage()
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -53,10 +52,6 @@ class TabBarClass: UITabBarController,UITabBarControllerDelegate {
         homeObj.tabBarItem = UITabBarItem.init(title: nil, image: #imageLiteral(resourceName: "tab_home").withRenderingMode(.alwaysOriginal), selectedImage: #imageLiteral(resourceName: "tab_home_sel").withRenderingMode(.alwaysOriginal))
         homeObj.tabBarItem.imageInsets = edgeInset
         
-        categoryObj.viewType = "tab"
-        categoryObj.tabBarItem = UITabBarItem.init(title: nil, image: #imageLiteral(resourceName: "tab_category").withRenderingMode(.alwaysOriginal), selectedImage: #imageLiteral(resourceName: "tab_category_Sel").withRenderingMode(.alwaysOriginal))
-        categoryObj.tabBarItem.imageInsets = edgeInset
-        
         // TASKER PAGE
         let dashboardObj = TaskerDashboard()
         dashboardObj.tabBarItem = UITabBarItem.init(title: nil, image: #imageLiteral(resourceName: "tab_home").withRenderingMode(.alwaysOriginal), selectedImage: #imageLiteral(resourceName: "tab_home_sel").withRenderingMode(.alwaysOriginal))
@@ -75,7 +70,9 @@ class TabBarClass: UITabBarController,UITabBarControllerDelegate {
         profileObj.tabBarItem.imageInsets = edgeInset
 
         if LocalDefault().isUser()!{
-            self.viewControllers = [homeObj,categoryObj,msgObj,profileObj]
+            // Client tabs: categories/services tab removed; categories stay reachable
+            // from Home ("view all") and the AI agent on Home replaces browsing.
+            self.viewControllers = [homeObj,msgObj,profileObj]
         }else{
             self.viewControllers = [dashboardObj,browseObj,msgObj,profileObj]
         }
@@ -103,10 +100,6 @@ class TabBarClass: UITabBarController,UITabBarControllerDelegate {
                 }
             }catch{
                 
-            }
-        }else{
-            if tabBarController.selectedIndex == 1{
-                categoryObj.viewType = "tab"
             }
         }
     }

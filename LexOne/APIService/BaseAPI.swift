@@ -408,21 +408,44 @@ class BaseAPI: NSObject {
             onComplete(.failure(URLError(.badURL)))
             return
         }
+        AF.request(url, method: .get, headers: self.webHeaders())
+            .validate(statusCode: 200..<300)
+            .responseData { response in
+                self.completeWeb(url: url, response: response, onComplete: onComplete)
+            }
+    }
+
+    /// JSON POST against the web API. Same auth/401 behaviour as getWebDetails.
+    /// `timeout` is per request (the LLM agent endpoint can take 15-30s).
+    public func postWebJSON(subURl: String, body: [String: Any], timeout: TimeInterval = 60, onComplete: @escaping (Result<Data, Error>) -> Void) {
+        guard let url = URL(string: WEB_API_BASE_URL + subURl) else {
+            onComplete(.failure(URLError(.badURL)))
+            return
+        }
+        AF.request(url, method: .post, parameters: body, encoding: JSONEncoding.default, headers: self.webHeaders(),
+                   requestModifier: { $0.timeoutInterval = timeout })
+            .validate(statusCode: 200..<300)
+            .responseData { response in
+                self.completeWeb(url: url, response: response, onComplete: onComplete)
+            }
+    }
+
+    private func webHeaders() -> HTTPHeaders {
         var headers: HTTPHeaders = ["Accept-Language": Utility.shared.languageCode()]
         if let token = LocalDefault.shared.accessToken() {
             headers.add(name: "Authorization", value: token)
         }
-        AF.request(url, method: .get, headers: headers)
-            .validate(statusCode: 200..<300)
-            .responseData { response in
-                switch response.result {
-                case .success(let data):
-                    onComplete(.success(data))
-                case .failure(let error):
-                    print("WEB API ERROR \(url): \(error.localizedDescription)")
-                    onComplete(.failure(error))
-                }
-            }
+        return headers
+    }
+
+    private func completeWeb(url: URL, response: AFDataResponse<Data>, onComplete: (Result<Data, Error>) -> Void) {
+        switch response.result {
+        case .success(let data):
+            onComplete(.success(data))
+        case .failure(let error):
+            print("WEB API ERROR \(url): \(error.localizedDescription)")
+            onComplete(.failure(error))
+        }
     }
 
     public func getLocation(destinationCoordination:CLLocationCoordinate2D,pickupCoordination:CLLocationCoordinate2D,  onSuccess success: @escaping (AFDataResponse<Any>) -> Void , onProgress progress: @escaping (_ value: Progress?) -> Void) {

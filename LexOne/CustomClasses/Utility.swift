@@ -15,6 +15,11 @@ class Utility: NSObject {
     static let shared = Utility()
     
     //MARK:set App language
+    /// Localized string from the language JSON, or `fallback` if the key is missing
+    /// (avoids the `as! String` crash for keys not yet added to every language file).
+    func localized(_ key: String, fallback: String) -> String {
+        return (self.Json().value(forKey: key) as? String) ?? fallback
+    }
     func Json() -> NSDictionary {
         return UserDefaults.standard.value(forKey: "language_json") as! NSDictionary
     }

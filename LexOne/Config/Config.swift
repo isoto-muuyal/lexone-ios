@@ -101,6 +101,7 @@ let TASKER_CHANGE_PASSWORD = "tasker/resetpassword"
 let TASKER_PICTURE_UPLOAD = "tasker/profileupload"
 let TASKER_DASHBOARD_API = "tasker/dashboard"
 let TASKER_APPOINTMENTS_API = "tasker/appointments" // web API, see WEB_API_BASE_URL
+let LAWYERS_AGENT_API = "lawyers/agent" // web API: AI lawyer-matching chat
 let MEDIA_UPLOAD_API = "tasker/mediaupload"
 let GET_MEDIA_API = "tasker/media"
 let DELETE_MEDIA_API = "tasker/deletemedia"

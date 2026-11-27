@@ -77,6 +77,21 @@ class HomePage: UIViewController,UITableViewDelegate,UITableViewDataSource,banne
         self.floatingView.elevation(radius: 30)
         Utility.shared.updateDeviceToken()
         self.configBanner()
+        self.addAgentPrompt()
+    }
+    //AI agent entry point at the top of Home
+    func addAgentPrompt() {
+        let prompt = HomeAgentPromptView(frame: CGRect(x: 0, y: 0, width: FULL_WIDTH, height: HomeAgentPromptView.preferredHeight))
+        prompt.onSubmit = { [weak self] message in
+            self?.openAgentChat(message: message)
+        }
+        self.homeTableView.tableHeaderView = prompt
+    }
+    func openAgentChat(message: String?) {
+        let chatObj = AgentChatPage()
+        chatObj.initialMessage = message
+        chatObj.hidesBottomBarWhenPushed = true
+        self.navigationController?.pushViewController(chatObj, animated: true)
     }
     // config banner
     func configBanner(){
@@ -260,9 +275,9 @@ class HomePage: UIViewController,UITableViewDelegate,UITableViewDataSource,banne
     }
     //view all cateogry
     @objc func viewAllCategory(sender:UIButton)  {
-        
-        self.tabBarController?.selectedIndex = 1
-        
+        // Categories are no longer a tab; push the list instead.
+        let categoryObj = CategoryPage()
+        self.navigationController?.pushViewController(categoryObj, animated: true)
     }
     //banner tap delegate
     func bannerTapped(cell: HomeBannerCell, index: Int) {
