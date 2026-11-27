@@ -257,126 +257,55 @@ class LoginPage: UIViewController ,UITextFieldDelegate,ASAuthorizationController
     
     //MARK: google sign in
     @IBAction func googleBtnTapped(_ sender: Any) {
-        let signInConfig = GIDConfiguration.init(clientID: GOOGLE_CLIENT_ID)
-//        GIDSignIn.sharedInstance.signIn(with: signInConfig, presenting: self) { user, error in
-        GIDSignIn.sharedInstance.signIn(withPresenting: self){ user, error in
-            guard error == nil else {
-//                Utility.shared.stopAnimation(viewController: self)
-                return
-            }
-            guard let user = user else {
-//                Utility.shared.stopAnimation(viewController: self)
-                return
-            }
-            let usera = user.user
-            if (usera.profile?.hasImage ?? false) {
-                let url = usera.profile?.imageURL(withDimension: 200)
-                self.profile_url = url
-            }
-            let userId = usera.userID
-            self.login_id = userId!
-            self.login_type = "google"
-            self.checkLogin(id: (usera.profile?.email ?? ""),name:(usera.profile?.name ?? ""))
-            // If sign in succeeded, display the app's main content View.
+        SocialSignIn.google(from: self) { [weak self] result in
+            self?.handleSocial(result)
         }
     }
-    
+
     //MARK: apple sign in
     @IBAction func appleBtnTapped(_ sender: Any) {
-        if #available(iOS 13.0, *) {
-            let appleIDProvider = ASAuthorizationAppleIDProvider()
-            let request = appleIDProvider.createRequest()
-            request.requestedScopes = [.fullName, .email]
-            let authorizationController = ASAuthorizationController(authorizationRequests: [request])
-            authorizationController.delegate = self
-            authorizationController.presentationContextProvider = self
-            authorizationController.performRequests()
-        }
+        SocialSignIn.startApple(delegate: self)
     }
-    @available(iOS 13.0, *)
-    /*  func authorizationController(controller: ASAuthorizationController, didCompleteWithAuthorization authorization: ASAuthorization) {
-     if let appleIDCredential = authorization.credential as? ASAuthorizationAppleIDCredential {
-     login_type = "apple"
-     login_id = appleIDCredential.user
-     self.startLoading()
-     if appleIDCredential.fullName?.familyName != nil{
-     let firstName = appleIDCredential.fullName?.givenName
-     let secondName = appleIDCredential.fullName?.familyName
-     let email = appleIDCredential.email
-     self.checkLogin(id: email!, name: "\(firstName!) \(secondName!)")
-     }else{
-     print("already signin \(appleIDCredential.user)")
-     self.checkLogin(id: appleIDCredential.user, name: nil)
-     }
-     }
-     }*/
     func authorizationController(controller: ASAuthorizationController, didCompleteWithAuthorization authorization: ASAuthorization) {
-        switch authorization.credential {
-        case let appleIDCredential as ASAuthorizationAppleIDCredential:
-            
-            // Create an account in your system.
-            let userIdentifier = appleIDCredential.user
-            let fullName = appleIDCredential.fullName
-            let email = appleIDCredential.email
-            
-            // For the purpose of this demo app, store the `userIdentifier` in the keychain.
-            login_type = "apple"
-            login_id = appleIDCredential.user
-            self.startLoading()
-            if appleIDCredential.fullName?.familyName != nil{
-                let firstName = appleIDCredential.fullName?.givenName
-                let secondName = appleIDCredential.fullName?.familyName
-                let email = appleIDCredential.email
-                self.checkLogin(id: email!, name: "\(firstName!) \(secondName!)")
-            }else{
-                print("already signin \(appleIDCredential.user)")
-                self.checkLogin(id: appleIDCredential.user, name: nil)
-            }
-            
-        case let passwordCredential as ASPasswordCredential:
-            print("password signin \(passwordCredential.user)")
-            
-            // Sign in using an existing iCloud Keychain credential.
-            let username = passwordCredential.user
-            let password = passwordCredential.password
-            
-        // For the purpose of this demo app, show the password credential as an alert.
-        //            DispatchQueue.main.async {
-        //                self.showPasswordCredentialAlert(username: username, password: password)
-        //            }
-        
-        default:
-            break
-        }
+        self.handleSocial(SocialSignIn.apple(authorization))
     }
-    @available(iOS 13.0, *)
     func authorizationController(controller: ASAuthorizationController, didCompleteWithError error: Error) {
         print("APPLE SIGN IN ERROR \(error.localizedDescription)")
+        if !SocialSignIn.isAppleCancel(error) {
+            SocialSignIn.showFailure()
+        }
     }
-    @available(iOS 13.0, *)
     func presentationAnchor(for controller: ASAuthorizationController) -> ASPresentationAnchor {
-        return self.view.window!
+        return self.view.window ?? ASPresentationAnchor()
     }
-    
-    //check login api service
-    func checkLogin(id:String,name:String?)  {
+
+    private func handleSocial(_ result: Result<SocialIdentity, Error>) {
+        switch result {
+        case .success(let identity):
+            self.login_type = identity.loginType
+            self.login_id = identity.loginId
+            self.profile_url = identity.imageURL
+            self.checkLogin(identity: identity)
+        case .failure:
+            SocialSignIn.showFailure()
+        }
+    }
+
+    //check login api service (backend verifies id_token and derives login_id/email from it)
+    func checkLogin(identity: SocialIdentity) {
         self.startLoading()
         let Obj = BaseAPI()
         let requestDict = NSMutableDictionary.init()
-        requestDict.setValue(self.login_id, forKey: "login_id")
-        requestDict.setValue(self.login_type, forKey: "login_type")
+        requestDict.setValue(identity.loginId, forKey: "login_id")
+        requestDict.setValue(identity.loginType, forKey: "login_type")
+        requestDict.setValue(identity.idToken, forKey: "id_token")
+        requestDict.setValue(identity.email ?? "", forKey: "email")
+        requestDict.setValue(identity.name ?? "", forKey: "name")
         requestDict.setValue(DEVICE_MODE, forKey: "device_mode")
         requestDict.setValue("iOS", forKey: "device_platform")
         requestDict.setValue(LocalDefault.shared.FCM(), forKey: "device_token")
         requestDict.setValue(Utility.shared.languageCode(), forKey: "language_type")
-        
-        if self.login_type == "apple" && name == nil{
-            requestDict.setValue("", forKey: "email")
-            requestDict.setValue("", forKey: "name")
-        }else{
-            requestDict.setValue(id, forKey: "email")
-            requestDict.setValue(name, forKey: "name")
-        }
+
         Obj.baseService(subURl: SOCIAL_SIGNIN_API, params: requestDict as? Parameters, onSuccess: {response in
             self.stopLoading()
             do{
@@ -393,22 +322,14 @@ class LoginPage: UIViewController ,UITextFieldDelegate,ASAuthorizationController
                     if let appDelegate = UIApplication.shared.delegate as? AppDelegate {
                         appDelegate.setInitialViewController()
                     }
-                }else if login.status_code == 400{
-                    
-                    if login.account_exists == "1"{
-                        Utility.shared.customToast(msg: login.message!)
-                    }else{
-                        if name != nil{
-                            //                        self.nameTF.text = name
-                            //                        self.emailTF.text = id
-                            //                        self.nameTF.isUserInteractionEnabled = false
-                            //                        self.emailTF.isUserInteractionEnabled = false
-                        }else{
-                            Utility.shared.showToast(msg: "cannot_fetch_email")
-                        }
-                    }
+                }else if let message = login.message, !message.isEmpty {
+                    Utility.shared.serverAlert(msg: message)
+                }else{
+                    Utility.shared.showToast(msg: "cannot_fetch_email")
                 }
             }catch{
+                print("SOCIAL SIGN IN decode error: \(error)")
+                SocialSignIn.showFailure()
             }
         })
     }
@@ -454,19 +375,7 @@ class LoginPage: UIViewController ,UITextFieldDelegate,ASAuthorizationController
     
     //upload social profile image
     func uploadProfileImg() {
-        if profile_url != nil{
-            DispatchQueue.global().async {
-                let data = try? Data(contentsOf: self.profile_url!) //make sure your image in this url does exist, otherwise unwrap in a if let check / try-catch
-                let image = UIImage(data: data!)
-                let imageData: Data = image!.jpegData(compressionQuality: 0.5)!
-                let imageSize: Int = imageData.count
-                let size = Double(imageSize) / 1000.0
-                print("image size \(size)")
-                let api = BaseAPI()
-                api.upload(sub_url: USER_PICTURE_UPLOAD, image: imageData, type: "image", onSuccess: {response in
-                })
-            }
-        }
+        SocialSignIn.uploadProfileImage(from: self.profile_url)
     }
     
     //MARK: textfield delegate

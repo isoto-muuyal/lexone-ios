@@ -238,10 +238,12 @@
 		1B52FCF12F9931CC002B22CD /* ServiceListPage.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4014E7DE280E993900F5DE77 /* ServiceListPage.xib */; };
 		25990FC8893BF58AE0EC8114 /* PhoneVerification.swift in Sources */ = {isa = PBXBuildFile; fileRef = A39348B8190A295499854FDC /* PhoneVerification.swift */; };
 		64307466D8F0D15E0B8BF96B /* Pods_LexAyuda.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0DB7DEC23148FB94288DCD82 /* Pods_LexAyuda.framework */; };
+		D5D8DA2E5D9B721FF21273A3 /* SocialSignIn.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07B9F1AF081931A7E014D363 /* SocialSignIn.swift */; };
 		FDB4A5515491A3CE56AA1D7D /* AgentChatPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58DEDA37ABCAD290B5817F96 /* AgentChatPage.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		07B9F1AF081931A7E014D363 /* SocialSignIn.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SocialSignIn.swift; sourceTree = "<group>"; };
 		0DB7DEC23148FB94288DCD82 /* Pods_LexAyuda.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_LexAyuda.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		1B52FCF82F9931CC002B22CD /* LexAyuda.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LexAyuda.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		1B52FCF92F9931CD002B22CD /* LexAyuda-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "LexAyuda-Info.plist"; sourceTree = SOURCE_ROOT; };
@@ -1670,6 +1672,7 @@
 				4014E8CF280E993A00F5DE77 /* LocalDefault.swift */,
 				4014E8D0280E993A00F5DE77 /* Utility.swift */,
 				A39348B8190A295499854FDC /* PhoneVerification.swift */,
+				07B9F1AF081931A7E014D363 /* SocialSignIn.swift */,
 			);
 			name = CustomClasses;
 			path = LexOne/CustomClasses;
@@ -2161,6 +2164,7 @@
 				1B52FC922F9931CC002B22CD /* HMSegmentedControl.m in Sources */,
 				25990FC8893BF58AE0EC8114 /* PhoneVerification.swift in Sources */,
 				FDB4A5515491A3CE56AA1D7D /* AgentChatPage.swift in Sources */,
+				D5D8DA2E5D9B721FF21273A3 /* SocialSignIn.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
