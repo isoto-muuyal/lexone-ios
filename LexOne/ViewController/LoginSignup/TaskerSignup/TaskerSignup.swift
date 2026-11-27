@@ -102,6 +102,8 @@ class TaskerSignup: UIViewController,UITextFieldDelegate,FUIAuthDelegate,CLLocat
         self.locationTF.config(color: TEXT_BLACK_COLOR!, font: headReg, align: .left, place: "office_address")
         self.passwordTF.config(color: TEXT_BLACK_COLOR!, font: headReg, align: .left, place: "password")
         self.confirmPasswordTF.config(color: TEXT_BLACK_COLOR!, font: headReg, align: .left, place: "confirm_password")
+        self.passwordTF.disableStrongPasswordAutofill()
+        self.confirmPasswordTF.disableStrongPasswordAutofill()
         self.signupLbl.config(color: TEXT_BLACK_COLOR!, font: highBold, align: .left, text: "signup_as_tasker")
         
         self.submitBtn.config(color: .white, font: headBold, align: .center, title: "signup")
@@ -192,11 +194,11 @@ class TaskerSignup: UIViewController,UITextFieldDelegate,FUIAuthDelegate,CLLocat
     //phone number verfication
     @IBAction func phoneBtnTapped(_ sender: Any) {
         print("phone nunber")
-        FUIAuth.defaultAuthUI()?.delegate = self
-        let phoneProvider = FUIPhoneAuth.init(authUI: FUIAuth.defaultAuthUI()!)
-        FUIAuth.defaultAuthUI()?.providers = [phoneProvider]
-        let phoneProviderNew = FUIAuth.defaultAuthUI()?.providers.first as! FUIPhoneAuth
-        phoneProviderNew.signIn(withPresenting: self, phoneNumber: nil)
+        // Native Firebase phone auth; result goes through the existing handler below.
+        PhoneVerification.shared.start(from: self) { [weak self] result in
+            guard let self = self, let authUI = FUIAuth.defaultAuthUI() else { return }
+            self.authUI(authUI, didSignInWith: result, error: nil)
+        }
     }
     //phone number delegate
     func authUI(_ authUI: FUIAuth, didSignInWith authDataResult: AuthDataResult?, error: Error?) {

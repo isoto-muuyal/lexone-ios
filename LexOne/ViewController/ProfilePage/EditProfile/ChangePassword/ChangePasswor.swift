@@ -67,6 +67,8 @@ class ChangePasswor: UIViewController,UITextFieldDelegate {
         self.currentPasswordTF.config(color: TEXT_BLACK_COLOR!, font: headReg, align: .left, place: "")
         self.newPasswordTF.config(color: TEXT_BLACK_COLOR!, font: headReg, align: .left, place: "")
         self.confirmPasswordTF.config(color: TEXT_BLACK_COLOR!, font: headReg, align: .left, place: "")
+        self.newPasswordTF.disableStrongPasswordAutofill()
+        self.confirmPasswordTF.disableStrongPasswordAutofill()
         self.submitBtn.config(color: TEXT_WHITE_COLOR!, font: headBold, align: .center, title: "save")
     }
     

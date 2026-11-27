@@ -17,6 +17,13 @@ let loaderView = UIView()
 
 //MARK: TEXT FIELD **********************************************
 extension UITextField{
+    /// iOS offers "Automatic Strong Password" on secure fields. Without Associated
+    /// Domains the yellow overlay swallows typing and the field stays empty.
+    /// Use on new-password fields (signup / change password).
+    func disableStrongPasswordAutofill() {
+        self.textContentType = .oneTimeCode
+        self.passwordRules = nil
+    }
     
     public func config(color:UIColor,font:UIFont?, align:NSTextAlignment,place:String){
         self.textColor = color

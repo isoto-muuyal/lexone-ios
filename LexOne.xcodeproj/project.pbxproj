@@ -236,6 +236,7 @@
 		1B52FCEF2F9931CC002B22CD /* DescribeTask.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4014E7A8280E993800F5DE77 /* DescribeTask.xib */; };
 		1B52FCF02F9931CC002B22CD /* color.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4014E8D7280E993A00F5DE77 /* color.xcassets */; };
 		1B52FCF12F9931CC002B22CD /* ServiceListPage.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4014E7DE280E993900F5DE77 /* ServiceListPage.xib */; };
+		25990FC8893BF58AE0EC8114 /* PhoneVerification.swift in Sources */ = {isa = PBXBuildFile; fileRef = A39348B8190A295499854FDC /* PhoneVerification.swift */; };
 		64307466D8F0D15E0B8BF96B /* Pods_LexAyuda.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0DB7DEC23148FB94288DCD82 /* Pods_LexAyuda.framework */; };
 /* End PBXBuildFile section */
 
@@ -497,6 +498,7 @@
 		4050013F2813C31C00696911 /* LexOne.entitlements */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.entitlements; path = LexOne.entitlements; sourceTree = "<group>"; };
 		40FCBFAA28103A6D0044C092 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = Info.plist; path = LexOne/Info.plist; sourceTree = SOURCE_ROOT; };
 		47565A3500563DEB8E45DBD3 /* Pods-LexAyuda.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-LexAyuda.release.xcconfig"; path = "Target Support Files/Pods-LexAyuda/Pods-LexAyuda.release.xcconfig"; sourceTree = "<group>"; };
+		A39348B8190A295499854FDC /* PhoneVerification.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PhoneVerification.swift; sourceTree = "<group>"; };
 		DAF0733A2CAFCA9900978CB7 /* Spanish.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = Spanish.json; sourceTree = "<group>"; };
 		FAE5C683EAE88F85B53D3934 /* Pods-LexAyuda.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-LexAyuda.debug.xcconfig"; path = "Target Support Files/Pods-LexAyuda/Pods-LexAyuda.debug.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -1664,6 +1666,7 @@
 				4014E8CE280E993A00F5DE77 /* SocketClass.swift */,
 				4014E8CF280E993A00F5DE77 /* LocalDefault.swift */,
 				4014E8D0280E993A00F5DE77 /* Utility.swift */,
+				A39348B8190A295499854FDC /* PhoneVerification.swift */,
 			);
 			name = CustomClasses;
 			path = LexOne/CustomClasses;
@@ -2153,6 +2156,7 @@
 				1B52FC902F9931CC002B22CD /* BaseAPI.swift in Sources */,
 				1B52FC912F9931CC002B22CD /* CurveAlgorithm.swift in Sources */,
 				1B52FC922F9931CC002B22CD /* HMSegmentedControl.m in Sources */,
+				25990FC8893BF58AE0EC8114 /* PhoneVerification.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -168,11 +168,11 @@ class LoginPage: UIViewController ,UITextFieldDelegate,ASAuthorizationController
     }
     
     @IBAction func mobileLoginBtnTapped(_ sender: UIButton) {
-        FUIAuth.defaultAuthUI()?.delegate = self
-        let phoneProvider = FUIPhoneAuth.init(authUI: FUIAuth.defaultAuthUI()!)
-        FUIAuth.defaultAuthUI()?.providers = [phoneProvider]
-        let phoneProviderNew = FUIAuth.defaultAuthUI()?.providers.first as! FUIPhoneAuth
-        phoneProviderNew.signIn(withPresenting: self, phoneNumber: nil)
+        // Native Firebase phone auth; result goes through the existing handler below.
+        PhoneVerification.shared.start(from: self) { [weak self] result in
+            guard let self = self, let authUI = FUIAuth.defaultAuthUI() else { return }
+            self.authUI(authUI, didSignInWith: result, error: nil)
+        }
     }
     
     @IBAction func switchLoginBtnTapped(_ sender: Any) {
