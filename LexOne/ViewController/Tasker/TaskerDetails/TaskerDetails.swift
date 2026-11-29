@@ -39,6 +39,7 @@ class TaskerDetails: UIViewController,UITableViewDelegate,UITableViewDataSource 
     var hireTasker: (() -> Void)?
     var viewType = String()
     var isHire = false
+    private let availabilityBtn = UIButton(type: .system)
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -107,7 +108,41 @@ class TaskerDetails: UIViewController,UITableViewDelegate,UITableViewDataSource 
         self.hireBtn.backgroundColor = PRIMARY_COLOR
         self.hireBtn.config(color: TEXT_WHITE_COLOR!, font: subBold, align: .center, title: "hire")
         self.reviewView.isHidden = true
+        self.addAvailabilityButton()
         self.getProfile()
+    }
+
+    /// Clients see a button to open the lawyer's calendar (not shown in the hire flow,
+    /// which already has its own bottom button, nor to lawyers).
+    private func addAvailabilityButton() {
+        guard LocalDefault().isUser() == true, viewType != "hire" else { return }
+        availabilityBtn.backgroundColor = PRIMARY_COLOR
+        availabilityBtn.setTitleColor(.white, for: .normal)
+        availabilityBtn.titleLabel?.font = subBold
+        availabilityBtn.setTitle(Utility.shared.localized("view_availability", fallback: "Ver disponibilidad y agendar"), for: .normal)
+        availabilityBtn.setImage(UIImage(systemName: "calendar"), for: .normal)
+        availabilityBtn.tintColor = .white
+        availabilityBtn.imageEdgeInsets = UIEdgeInsets(top: 0, left: -8, bottom: 0, right: 0)
+        availabilityBtn.layer.cornerRadius = 10
+        availabilityBtn.isHidden = true
+        availabilityBtn.addTarget(self, action: #selector(availabilityBtnTapped), for: .touchUpInside)
+        availabilityBtn.translatesAutoresizingMaskIntoConstraints = false
+        self.view.addSubview(availabilityBtn)
+        NSLayoutConstraint.activate([
+            availabilityBtn.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 16),
+            availabilityBtn.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16),
+            availabilityBtn.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -12),
+            availabilityBtn.heightAnchor.constraint(equalToConstant: 50),
+        ])
+        self.scrollView.contentInset.bottom = 80
+    }
+
+    @objc private func availabilityBtnTapped() {
+        let page = LawyerAvailabilityPage()
+        page.tasker_id = self.tasker_id
+        page.lawyerName = self.userDict.value(forKey: "name") as? String
+        page.hidesBottomBarWhenPushed = true
+        self.navigationController?.pushViewController(page, animated: true)
     }
     //set values
     func setDetails()  {
@@ -213,6 +248,7 @@ class TaskerDetails: UIViewController,UITableViewDelegate,UITableViewDataSource 
             if status_code == 200{
                 self.setDetails()
                 self.scrollView.isHidden = false
+                self.availabilityBtn.isHidden = false
                 
             }
             self.stopLoading()

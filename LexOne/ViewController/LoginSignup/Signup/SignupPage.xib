@@ -135,7 +135,7 @@
                                     <rect key="frame" x="30" y="40" width="190" height="110"/>
                                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES" flexibleMaxY="YES"/>
                                     <attributedString key="attributedText">
-                                        <fragment content="Login with Tasker">
+                                        <fragment content="Login as Lawyer">
                                             <attributes>
                                                 <font key="NSFont" metaFont="system" size="31"/>
                                                 <paragraphStyle key="NSParagraphStyle" alignment="left" lineBreakMode="wordWrapping" baseWritingDirection="natural" lineSpacing="5" tighteningFactorForTruncation="0.0"/>

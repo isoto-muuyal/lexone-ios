@@ -630,13 +630,21 @@ class TaskerDashboard: UIViewController,GADBannerViewDelegate,CLLocationManagerD
 }
 
 //MARK: Upcoming activities (from the lawyer calendar)
+/// Appointment as returned by GET tasker/appointments/:tasker_id. Shared by the dashboard
+/// card and LawyerCalendarPage.
 struct UpcomingActivity: Decodable {
     let appointment_id: String?
     let title: String?
     let client_name: String?
+    let client_phone: String?
+    let client_email: String?
     let start_at: String?
+    let end_at: String?
     let type: String?
     let location: String?
+    let link: String?
+    let notes: String?
+    let status: String?
 }
 
 struct UpcomingActivitiesResponse: Decodable {

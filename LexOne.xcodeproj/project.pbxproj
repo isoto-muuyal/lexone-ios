@@ -238,13 +238,18 @@
 		1B52FCF12F9931CC002B22CD /* ServiceListPage.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4014E7DE280E993900F5DE77 /* ServiceListPage.xib */; };
 		25990FC8893BF58AE0EC8114 /* PhoneVerification.swift in Sources */ = {isa = PBXBuildFile; fileRef = A39348B8190A295499854FDC /* PhoneVerification.swift */; };
 		64307466D8F0D15E0B8BF96B /* Pods_LexAyuda.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0DB7DEC23148FB94288DCD82 /* Pods_LexAyuda.framework */; };
+		A3089A8FC09AC63C7900C68B /* CalendarSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC20E768B0A988DAB79D84EF /* CalendarSupport.swift */; };
 		D5D8DA2E5D9B721FF21273A3 /* SocialSignIn.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07B9F1AF081931A7E014D363 /* SocialSignIn.swift */; };
+		E2F57A3B5900314A7B5EEA57 /* LawyerCalendarPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A65DAE72900C4725764B4DDA /* LawyerCalendarPage.swift */; };
+		FDAA743F5B485B19C00A59F9 /* LawyerScheduleSettingsPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 178FC3FC56FA5C681A4BFD83 /* LawyerScheduleSettingsPage.swift */; };
 		FDB4A5515491A3CE56AA1D7D /* AgentChatPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58DEDA37ABCAD290B5817F96 /* AgentChatPage.swift */; };
+		FFB78043CEED602DD8C9AA07 /* LawyerAvailabilityPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E39167BF41B6CD958AFCC35 /* LawyerAvailabilityPage.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		07B9F1AF081931A7E014D363 /* SocialSignIn.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SocialSignIn.swift; sourceTree = "<group>"; };
 		0DB7DEC23148FB94288DCD82 /* Pods_LexAyuda.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_LexAyuda.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		178FC3FC56FA5C681A4BFD83 /* LawyerScheduleSettingsPage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LawyerScheduleSettingsPage.swift; sourceTree = "<group>"; };
 		1B52FCF82F9931CC002B22CD /* LexAyuda.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LexAyuda.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		1B52FCF92F9931CD002B22CD /* LexAyuda-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "LexAyuda-Info.plist"; sourceTree = SOURCE_ROOT; };
 		1B6C536C2FEC5DF100C61851 /* Config.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Config.swift; sourceTree = "<group>"; };
@@ -268,6 +273,7 @@
 		1B7ACB9D302409EC009E27F0 /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
 		1B7ACB9E30240D7B009E27F0 /* PlanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanView.swift; sourceTree = "<group>"; };
 		1B88F1322E80772900D4FAC7 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		1E39167BF41B6CD958AFCC35 /* LawyerAvailabilityPage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LawyerAvailabilityPage.swift; sourceTree = "<group>"; };
 		4004F3062810151900565D19 /* AppDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		4014E78A280E993800F5DE77 /* Constant.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Constant.swift; sourceTree = "<group>"; };
 		4014E78B280E993800F5DE77 /* Config.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Config.swift; sourceTree = "<group>"; };
@@ -503,6 +509,8 @@
 		47565A3500563DEB8E45DBD3 /* Pods-LexAyuda.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-LexAyuda.release.xcconfig"; path = "Target Support Files/Pods-LexAyuda/Pods-LexAyuda.release.xcconfig"; sourceTree = "<group>"; };
 		58DEDA37ABCAD290B5817F96 /* AgentChatPage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AgentChatPage.swift; sourceTree = "<group>"; };
 		A39348B8190A295499854FDC /* PhoneVerification.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PhoneVerification.swift; sourceTree = "<group>"; };
+		A65DAE72900C4725764B4DDA /* LawyerCalendarPage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LawyerCalendarPage.swift; sourceTree = "<group>"; };
+		AC20E768B0A988DAB79D84EF /* CalendarSupport.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CalendarSupport.swift; sourceTree = "<group>"; };
 		DAF0733A2CAFCA9900978CB7 /* Spanish.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = Spanish.json; sourceTree = "<group>"; };
 		FAE5C683EAE88F85B53D3934 /* Pods-LexAyuda.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-LexAyuda.debug.xcconfig"; path = "Target Support Files/Pods-LexAyuda/Pods-LexAyuda.debug.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -1287,6 +1295,7 @@
 				4014E86D280E993900F5DE77 /* CertificatePage */,
 				4014E873280E993900F5DE77 /* BrosweTask */,
 				4014E87A280E993900F5DE77 /* PortfolioPage */,
+				73286ED56CDD95F793E14D61 /* Calendar */,
 			);
 			path = Tasker;
 			sourceTree = "<group>";
@@ -1296,6 +1305,7 @@
 			children = (
 				4014E85A280E993900F5DE77 /* TaskerDetails.swift */,
 				4014E85B280E993900F5DE77 /* TaskerDetails.xib */,
+				1E39167BF41B6CD958AFCC35 /* LawyerAvailabilityPage.swift */,
 			);
 			path = TaskerDetails;
 			sourceTree = "<group>";
@@ -1753,6 +1763,17 @@
 			path = Sound;
 			sourceTree = "<group>";
 		};
+		73286ED56CDD95F793E14D61 /* Calendar */ = {
+			isa = PBXGroup;
+			children = (
+				AC20E768B0A988DAB79D84EF /* CalendarSupport.swift */,
+				A65DAE72900C4725764B4DDA /* LawyerCalendarPage.swift */,
+				178FC3FC56FA5C681A4BFD83 /* LawyerScheduleSettingsPage.swift */,
+			);
+			name = Calendar;
+			path = Calendar;
+			sourceTree = "<group>";
+		};
 		ABF4C5E16EF04DD1A6769A3D /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
@@ -2165,6 +2186,10 @@
 				25990FC8893BF58AE0EC8114 /* PhoneVerification.swift in Sources */,
 				FDB4A5515491A3CE56AA1D7D /* AgentChatPage.swift in Sources */,
 				D5D8DA2E5D9B721FF21273A3 /* SocialSignIn.swift in Sources */,
+				FFB78043CEED602DD8C9AA07 /* LawyerAvailabilityPage.swift in Sources */,
+				A3089A8FC09AC63C7900C68B /* CalendarSupport.swift in Sources */,
+				E2F57A3B5900314A7B5EEA57 /* LawyerCalendarPage.swift in Sources */,
+				FDAA743F5B485B19C00A59F9 /* LawyerScheduleSettingsPage.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

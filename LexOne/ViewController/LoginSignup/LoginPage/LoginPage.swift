@@ -466,7 +466,7 @@ extension LoginPage: FUIAuthDelegate {
                         }
                         
                     }else if login.status_code == 400{
-                        let alert = UIAlertController(title: (Utility.shared.Json().value(forKey: "alert") as! String), message: login.message!, preferredStyle: UIAlertController.Style.alert)
+                        let alert = UIAlertController(title: (Utility.shared.Json().value(forKey: "alert") as! String), message: Utility.shared.lawyerWording(login.message!), preferredStyle: UIAlertController.Style.alert)
                         alert.addAction(UIAlertAction(title: (Utility.shared.Json().value(forKey: "ok") as! String), style: UIAlertAction.Style.cancel, handler: { action in
                             if login.account_exists ?? "" == "0" {
                                 if LocalDefault().isUser()!{

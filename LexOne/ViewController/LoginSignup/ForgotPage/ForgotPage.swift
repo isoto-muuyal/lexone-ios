@@ -88,7 +88,7 @@ class ForgotPage: UIViewController {
                 let jsonDecoder = JSONDecoder()
                 let login = try jsonDecoder.decode(LoginModel.self, from: response.data!)
                 if login.status_code == 200{
-                    let alert = UIAlertController(title: (Utility.shared.Json().value(forKey: "alert") as! String), message: login.message!, preferredStyle: UIAlertController.Style.alert)
+                    let alert = UIAlertController(title: (Utility.shared.Json().value(forKey: "alert") as! String), message: Utility.shared.lawyerWording(login.message!), preferredStyle: UIAlertController.Style.alert)
                     alert.addAction(UIAlertAction(title: (Utility.shared.Json().value(forKey: "ok") as! String), style: UIAlertAction.Style.cancel, handler: { action in
                         self.dismiss(animated: true, completion: nil)
                     }))
@@ -118,7 +118,7 @@ class ForgotPage: UIViewController {
     }
     //show alert
     func showAlert(msg:String)  {
-        let alert = UIAlertController(title: (Utility.shared.Json().value(forKey: "alert") as! String), message: msg, preferredStyle: UIAlertController.Style.alert)
+        let alert = UIAlertController(title: (Utility.shared.Json().value(forKey: "alert") as! String), message: Utility.shared.lawyerWording(msg), preferredStyle: UIAlertController.Style.alert)
         alert.addAction(UIAlertAction(title: (Utility.shared.Json().value(forKey: "ok") as! String), style: UIAlertAction.Style.cancel, handler: { action in
         }))
         self.present(alert, animated: true, completion: nil)

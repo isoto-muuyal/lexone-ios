@@ -20,6 +20,32 @@ class Utility: NSObject {
     func localized(_ key: String, fallback: String) -> String {
         return (self.Json().value(forKey: key) as? String) ?? fallback
     }
+    /// Server messages from the legacy API can still say "Tasker". Users must only
+    /// ever see "lawyer"/"abogado", so every server text shown in an alert or toast
+    /// passes through here.
+    func lawyerWording(_ text: String) -> String {
+        let code = languageCode()
+        let singular: String
+        let plural: String
+        switch code {
+        case "es": (singular, plural) = ("abogado", "abogados")
+        case "fr": (singular, plural) = ("avocat", "avocats")
+        case "ar": (singular, plural) = ("محامٍ", "محامون")
+        default: (singular, plural) = ("lawyer", "lawyers")
+        }
+        var result = text
+        let rules: [(String, String)] = [
+            ("\\b[Tt]askers\\b", plural),
+            ("\\b[Tt]askeurs?\\b", singular),
+            ("\\b[Tt]asker\\b", singular),
+            ("تاسكرز", plural),
+            ("تاسكر", singular),
+        ]
+        for (pattern, replacement) in rules {
+            result = result.replacingOccurrences(of: pattern, with: replacement, options: .regularExpression)
+        }
+        return result
+    }
     func Json() -> NSDictionary {
         return UserDefaults.standard.value(forKey: "language_json") as! NSDictionary
     }
@@ -279,7 +305,7 @@ class Utility: NSObject {
     
     func serverAlert(msg:String) {
         // create the alert
-        let alert = UIAlertController(title: (Utility.shared.Json().value(forKey: "alert") as! String), message: msg, preferredStyle: UIAlertController.Style.alert)
+        let alert = UIAlertController(title: (Utility.shared.Json().value(forKey: "alert") as! String), message: lawyerWording(msg), preferredStyle: UIAlertController.Style.alert)
         alert.addAction(UIAlertAction(title: (Utility.shared.Json().value(forKey: "ok") as! String), style: UIAlertAction.Style.cancel, handler: { action in
         }))
         UIApplication.shared.connectedScenes
@@ -310,7 +336,7 @@ class Utility: NSObject {
         defaultAppearance.textAlignment = .left
         defaultAppearance.textFont = subReg!
         defaultAppearance.textColor = .white
-        let toast: Toast = Toast.default(text:msg)
+        let toast: Toast = Toast.default(text: lawyerWording(msg))
         toast.show()
     }
     //check app update

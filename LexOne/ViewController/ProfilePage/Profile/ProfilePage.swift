@@ -109,6 +109,8 @@ class ProfilePage: UIViewController,UITableViewDelegate,UITableViewDataSource,St
             self.addMenu(name: "my_needs", icon: #imageLiteral(resourceName: "my_task"),hint:"hint_tasks")
         }else{
             self.addMenu(name: "my_tasks", icon: #imageLiteral(resourceName: "my_booking"),hint:"tasks_hint")
+            let calendarIcon = UIImage(systemName: "calendar")?.withTintColor(TEXT_LITE_COLOR ?? .gray, renderingMode: .alwaysOriginal) ?? #imageLiteral(resourceName: "my_booking")
+            self.addMenu(name: "my_calendar", icon: calendarIcon, hint: "hint_calendar")
             self.addMenu(name: "my_services", icon: #imageLiteral(resourceName: "my_task"),hint:"hint_services")
             self.addMenu(name: "my_portfolio", icon: #imageLiteral(resourceName: "my_portfolio"),hint:"hint_portfolio")
             self.addMenu(name: "my_certificate", icon: #imageLiteral(resourceName: "my_certificate"),hint:"hint_certificate")
@@ -292,6 +294,10 @@ class ProfilePage: UIViewController,UITableViewDelegate,UITableViewDataSource,St
             let bookingObj = TabPager()
             bookingObj.viewType = "my_bookings"
             self.navigationController?.pushViewController(bookingObj, animated: true)
+        }else if menu_name == "my_calendar" {
+            let calendarObj = LawyerCalendarPage()
+            calendarObj.hidesBottomBarWhenPushed = true
+            self.navigationController?.pushViewController(calendarObj, animated: true)
         }else if menu_name == "my_needs" {
             let needObj = MyNeeds()
             self.navigationController?.pushViewController(needObj, animated: true)

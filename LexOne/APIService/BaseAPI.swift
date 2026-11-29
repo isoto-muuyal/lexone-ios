@@ -418,11 +418,20 @@ class BaseAPI: NSObject {
     /// JSON POST against the web API. Same auth/401 behaviour as getWebDetails.
     /// `timeout` is per request (the LLM agent endpoint can take 15-30s).
     public func postWebJSON(subURl: String, body: [String: Any], timeout: TimeInterval = 60, onComplete: @escaping (Result<Data, Error>) -> Void) {
+        self.sendWebJSON(method: .post, subURl: subURl, body: body, timeout: timeout, onComplete: onComplete)
+    }
+
+    /// JSON PUT against the web API (availability, appointment updates).
+    public func putWebJSON(subURl: String, body: [String: Any], timeout: TimeInterval = 60, onComplete: @escaping (Result<Data, Error>) -> Void) {
+        self.sendWebJSON(method: .put, subURl: subURl, body: body, timeout: timeout, onComplete: onComplete)
+    }
+
+    private func sendWebJSON(method: HTTPMethod, subURl: String, body: [String: Any], timeout: TimeInterval, onComplete: @escaping (Result<Data, Error>) -> Void) {
         guard let url = URL(string: WEB_API_BASE_URL + subURl) else {
             onComplete(.failure(URLError(.badURL)))
             return
         }
-        AF.request(url, method: .post, parameters: body, encoding: JSONEncoding.default, headers: self.webHeaders(),
+        AF.request(url, method: method, parameters: body, encoding: JSONEncoding.default, headers: self.webHeaders(),
                    requestModifier: { $0.timeoutInterval = timeout })
             .validate(statusCode: 200..<300)
             .responseData { response in
