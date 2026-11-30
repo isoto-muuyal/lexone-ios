@@ -105,6 +105,11 @@ class ProfilePage: UIViewController,UITableViewDelegate,UITableViewDataSource,St
         self.addMenu(name: "edit_profile", icon: #imageLiteral(resourceName: "edit_profile"),hint:"hint_edit")
         self.addMenu(name: "my_account_setting", icon: #imageLiteral(resourceName: "tab_profile"),hint:"hint_setting")
         if LocalDefault().isUser()! {
+            let tint = TEXT_LITE_COLOR ?? .gray
+            let appointmentsIcon = UIImage(systemName: "calendar")?.withTintColor(tint, renderingMode: .alwaysOriginal) ?? #imageLiteral(resourceName: "my_booking")
+            let casesIcon = UIImage(systemName: "folder")?.withTintColor(tint, renderingMode: .alwaysOriginal) ?? #imageLiteral(resourceName: "my_task")
+            self.addMenu(name: "my_appointments", icon: appointmentsIcon, hint: "hint_appointments")
+            self.addMenu(name: "my_client_cases", icon: casesIcon, hint: "hint_client_cases")
             self.addMenu(name: "my_bookings", icon: #imageLiteral(resourceName: "my_booking"),hint:"hint_bookings")
             self.addMenu(name: "my_needs", icon: #imageLiteral(resourceName: "my_task"),hint:"hint_tasks")
         }else{
@@ -298,6 +303,14 @@ class ProfilePage: UIViewController,UITableViewDelegate,UITableViewDataSource,St
             let calendarObj = LawyerCalendarPage()
             calendarObj.hidesBottomBarWhenPushed = true
             self.navigationController?.pushViewController(calendarObj, animated: true)
+        }else if menu_name == "my_appointments" {
+            let appointmentsObj = ClientAppointmentsPage()
+            appointmentsObj.hidesBottomBarWhenPushed = true
+            self.navigationController?.pushViewController(appointmentsObj, animated: true)
+        }else if menu_name == "my_client_cases" {
+            let casesObj = ClientCasesPage()
+            casesObj.hidesBottomBarWhenPushed = true
+            self.navigationController?.pushViewController(casesObj, animated: true)
         }else if menu_name == "my_needs" {
             let needObj = MyNeeds()
             self.navigationController?.pushViewController(needObj, animated: true)

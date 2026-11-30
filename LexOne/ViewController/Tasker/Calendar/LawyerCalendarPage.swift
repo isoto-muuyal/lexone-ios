@@ -10,6 +10,8 @@
 //    GET tasker/appointments/{tasker_id}?from&to            (ISO dates)
 //    PUT tasker/appointments/{appointment_id}               { tasker_id, status }
 //    PUT tasker/appointments/{appointment_id}/cancel        { tasker_id }
+//    POST tasker/cases  { tasker_id, appointment_id, reference_id, description }
+//         ("Crear caso": the client who booked sees it in "Mis casos")
 //
 
 import UIKit
@@ -212,6 +214,11 @@ final class LawyerCalendarPage: UIViewController {
                 self?.confirmCancel(appointmentId)
             })
         }
+        if let clientId = appointment.client_id, !clientId.isEmpty, (appointment.case_id ?? "").isEmpty {
+            sheet.addAction(UIAlertAction(title: Utility.shared.localized("calendar_create_case", fallback: "Crear caso"), style: .default) { [weak self] _ in
+                self?.promptCreateCase(for: appointment, appointmentId: appointmentId)
+            })
+        }
         if let phone = appointment.client_phone, !phone.isEmpty,
            let url = URL(string: "tel://\(phone.filter { $0.isNumber || $0 == "+" })") {
             sheet.addAction(UIAlertAction(title: Utility.shared.localized("calendar_call_client", fallback: "Llamar al cliente"), style: .default) { _ in
@@ -232,6 +239,53 @@ final class LawyerCalendarPage: UIViewController {
             self?.update(appointmentId, path: "/cancel", body: [:])
         })
         present(alert, animated: true)
+    }
+
+    private func promptCreateCase(for appointment: UpcomingActivity, appointmentId: String) {
+        let alert = UIAlertController(title: Utility.shared.localized("calendar_create_case", fallback: "Crear caso"),
+                                      message: Utility.shared.localized("calendar_create_case_hint", fallback: "El cliente verá el estado y avance del caso (no los documentos) en \"Mis casos\"."),
+                                      preferredStyle: .alert)
+        let dayPart = CalendarDates.parseISO(appointment.start_at).map(CalendarDates.dayKey)?.replacingOccurrences(of: "-", with: "") ?? ""
+        let namePart = (appointment.client_name ?? "").split(separator: " ").first.map { String($0).uppercased() } ?? ""
+        alert.addTextField { field in
+            field.placeholder = Utility.shared.localized("calendar_case_reference", fallback: "Referencia del caso")
+            field.text = "EXP-\(dayPart)-\(namePart)"
+        }
+        alert.addTextField { field in
+            field.placeholder = Utility.shared.localized("calendar_case_description", fallback: "Descripción")
+            field.text = appointment.notes
+        }
+        alert.addAction(UIAlertAction(title: Utility.shared.localized("cancel", fallback: "Cancelar"), style: .cancel))
+        alert.addAction(UIAlertAction(title: Utility.shared.localized("calendar_create_case", fallback: "Crear caso"), style: .default) { [weak self, weak alert] _ in
+            let reference = alert?.textFields?.first?.text?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+            let description = alert?.textFields?.last?.text ?? ""
+            guard !reference.isEmpty else {
+                self?.showCalendarMessage(Utility.shared.localized("calendar_case_reference_required", fallback: "Escribe una referencia para el caso"))
+                return
+            }
+            self?.createCase(appointmentId: appointmentId, reference: reference, description: description)
+        })
+        present(alert, animated: true)
+    }
+
+    private func createCase(appointmentId: String, reference: String, description: String) {
+        isUpdating = true
+        let body: [String: Any] = ["tasker_id": tasker_id, "appointment_id": appointmentId, "reference_id": reference, "description": description]
+        BaseAPI().postWebJSON(subURl: TASKER_CASES_API, body: body) { [weak self] result in
+            guard let self = self else { return }
+            self.isUpdating = false
+            switch result {
+            case .success(let data):
+                let response = try? JSONDecoder().decode(CalendarStatusResponse.self, from: data)
+                self.showCalendarMessage(response?.status_code == 200
+                    ? Utility.shared.localized("calendar_case_created", fallback: "Caso creado. El cliente ya puede verlo en \"Mis casos\".")
+                    : response?.message)
+            case .failure(let error):
+                print("LAWYER CALENDAR create case error: \(error)")
+                self.showCalendarMessage(nil)
+            }
+            self.loadAppointments()
+        }
     }
 
     private func update(_ appointmentId: String, path: String, body: [String: Any]) {

@@ -645,6 +645,9 @@ struct UpcomingActivity: Decodable {
     let link: String?
     let notes: String?
     let status: String?
+    let client_id: String?      // client's app account; set when booked from the app/web
+    let case_id: String?        // set once the lawyer created a case from this appointment
+    let reference_id: String?
 }
 
 struct UpcomingActivitiesResponse: Decodable {
