@@ -15,7 +15,7 @@ platform :ios do
 
     required = %w[
       APP_STORE_CONNECT_KEY_ID APP_STORE_CONNECT_ISSUER_ID APP_STORE_CONNECT_KEY_CONTENT
-      DIST_CERT_P12_BASE64 DIST_CERT_PASSWORD
+      DIST_CERT_P12_BASE64
     ]
     required.each do |name|
       UI.user_error!("Missing environment variable #{name}") if ENV[name].to_s.strip.empty?
@@ -35,7 +35,8 @@ platform :ios do
       File.binwrite(p12_path, Base64.decode64(ENV["DIST_CERT_P12_BASE64"]))
       import_certificate(
         certificate_path: p12_path,
-        certificate_password: ENV["DIST_CERT_PASSWORD"],
+        # Optional: GitHub cannot store an empty secret, so a .p12 exported without password has none.
+        certificate_password: ENV["DIST_CERT_PASSWORD"].to_s,
         keychain_name: is_ci ? "fastlane_tmp_keychain" : "login.keychain",
         keychain_password: is_ci ? "" : nil
       )
