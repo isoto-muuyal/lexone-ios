@@ -446,5 +446,10 @@
     "calendar_case_reference": "Referencia del caso",
     "calendar_case_description": "Descripción",
     "calendar_case_reference_required": "Escribe una referencia para el caso",
-    "calendar_case_created": "Caso creado. El cliente ya puede verlo en \"Mis casos\"."
+    "calendar_case_created": "Caso creado. El cliente ya puede verlo en \"Mis casos\".",
+    "my_plan": "Mi plan",
+    "hint_plan": "Cargando…",
+    "plan_word": "Plan",
+    "plan_trial": "Prueba gratuita",
+    "plan_active_until": "activo hasta"
 }

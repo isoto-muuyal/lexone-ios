@@ -438,5 +438,10 @@
     "calendar_case_reference": "Case reference",
     "calendar_case_description": "Description",
     "calendar_case_reference_required": "Enter a case reference",
-    "calendar_case_created": "Case created. The client can now see it in \"My cases\"."
+    "calendar_case_created": "Case created. The client can now see it in \"My cases\".",
+    "my_plan": "My plan",
+    "hint_plan": "Loading…",
+    "plan_word": "Plan",
+    "plan_trial": "Free trial",
+    "plan_active_until": "active until"
 }

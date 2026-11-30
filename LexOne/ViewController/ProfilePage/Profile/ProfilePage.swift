@@ -116,6 +116,9 @@ class ProfilePage: UIViewController,UITableViewDelegate,UITableViewDataSource,St
             self.addMenu(name: "my_tasks", icon: #imageLiteral(resourceName: "my_booking"),hint:"tasks_hint")
             let calendarIcon = UIImage(systemName: "calendar")?.withTintColor(TEXT_LITE_COLOR ?? .gray, renderingMode: .alwaysOriginal) ?? #imageLiteral(resourceName: "my_booking")
             self.addMenu(name: "my_calendar", icon: calendarIcon, hint: "hint_calendar")
+            let planIcon = UIImage(systemName: "checkmark.seal")?.withTintColor(TEXT_LITE_COLOR ?? .gray, renderingMode: .alwaysOriginal) ?? #imageLiteral(resourceName: "my_certificate")
+            self.addMenu(name: "my_plan", icon: planIcon, hint: "hint_plan")
+            self.loadPlanStatus()
             self.addMenu(name: "my_services", icon: #imageLiteral(resourceName: "my_task"),hint:"hint_services")
             self.addMenu(name: "my_portfolio", icon: #imageLiteral(resourceName: "my_portfolio"),hint:"hint_portfolio")
             self.addMenu(name: "my_certificate", icon: #imageLiteral(resourceName: "my_certificate"),hint:"hint_certificate")
@@ -150,6 +153,28 @@ class ProfilePage: UIViewController,UITableViewDelegate,UITableViewDataSource,St
     func adViewDidReceiveAd(_ bannerView: GADBannerView) {
     }
     //menu
+    /// Fills the read-only "Mi plan" row (lawyers). No purchase action: plans are sold on the web only.
+    func loadPlanStatus() {
+        BaseAPI().getWebDetails(subURl: SUBSCRIPTION_ME_API) { [weak self] result in
+            guard let self = self else { return }
+            switch result {
+            case .success(let data):
+                guard let response = try? JSONDecoder().decode(PlanStatusResponse.self, from: data),
+                      response.status_code == 200 else { return }
+                self.setMenuHintText(name: "my_plan", text: PlanStatus.text(for: response))
+            case .failure(let error):
+                print("PLAN STATUS request error: \(error)")
+            }
+        }
+    }
+
+    private func setMenuHintText(name: String, text: String) {
+        for case let dict as NSMutableDictionary in menuArray where (dict.value(forKey: "name") as? String) == name {
+            dict.setValue(text, forKey: "hint_text")
+        }
+        menuTableview.reloadData()
+    }
+
     func addMenu(name:String,icon:UIImage,hint:String)  {
         let dict = NSMutableDictionary()
         dict.setValue(name, forKey: "name")
@@ -271,7 +296,9 @@ class ProfilePage: UIViewController,UITableViewDelegate,UITableViewDataSource,St
         let menu_name = Utility.shared.Json().value(forKey: menuDict.value(forKey: "name") as! String) as! String
         cell.menuNameLbl.text = menu_name
         cell.menuIcon.image = (menuDict.value(forKey:"icon") as! UIImage)
-        cell.hintLbl.text = (Utility.shared.Json().value(forKey: menuDict.value(forKey: "hint") as! String) as! String)
+        // "hint_text" (if set) is a ready-made line, e.g. the plan status; otherwise "hint" is a language key.
+        cell.hintLbl.text = (menuDict.value(forKey: "hint_text") as? String)
+            ?? (Utility.shared.Json().value(forKey: menuDict.value(forKey: "hint") as! String) as! String)
         let logout = Utility.shared.Json().value(forKey: "logout") as! String
         let deleteaccount = Utility.shared.Json().value(forKey: "deleteaccount") as! String
         if logout == menu_name || deleteaccount == menu_name {

@@ -1,56 +1,85 @@
 default_platform(:ios)
 
+require "base64"
+require "tmpdir"
+
 APP_IDENTIFIER = "com.lexayuda.app"
+TEAM_ID = "YUNU37WGAX"
+TARGET = "LexAyuda"
 
 platform :ios do
   desc "Build and upload to TestFlight (Internal Testing)"
   lane :beta do
+    # Temporary keychain on CI (fastlane_tmp_keychain, empty password).
     setup_ci if is_ci
 
-    %w[APP_STORE_CONNECT_KEY_ID APP_STORE_CONNECT_ISSUER_ID APP_STORE_CONNECT_KEY_CONTENT].each do |name|
+    required = %w[
+      APP_STORE_CONNECT_KEY_ID APP_STORE_CONNECT_ISSUER_ID APP_STORE_CONNECT_KEY_CONTENT
+      DIST_CERT_P12_BASE64 DIST_CERT_PASSWORD
+    ]
+    required.each do |name|
       UI.user_error!("Missing environment variable #{name}") if ENV[name].to_s.strip.empty?
     end
 
-    key_id = ENV["APP_STORE_CONNECT_KEY_ID"]
-    issuer_id = ENV["APP_STORE_CONNECT_ISSUER_ID"]
-    key_content = ENV["APP_STORE_CONNECT_KEY_CONTENT"]
-
     api_key = app_store_connect_api_key(
-      key_id: key_id,
-      issuer_id: issuer_id,
-      key_content: key_content
+      key_id: ENV["APP_STORE_CONNECT_KEY_ID"],
+      issuer_id: ENV["APP_STORE_CONNECT_ISSUER_ID"],
+      key_content: ENV["APP_STORE_CONNECT_KEY_CONTENT"]
     )
 
-    # xcodebuild cloud signing needs the .p8 on disk
-    key_path = File.join(Dir.tmpdir, "AuthKey_#{key_id}.p8")
-    File.write(key_path, key_content)
-    auth_args = [
-      "-allowProvisioningUpdates",
-      "-authenticationKeyPath #{key_path}",
-      "-authenticationKeyID #{key_id}",
-      "-authenticationKeyIssuerID #{issuer_id}"
-    ].join(" ")
-
+    # Sign with the stored Apple Distribution certificate. Automatic (cloud) signing on a fresh
+    # runner created a new Apple Development certificate on every build until Apple's
+    # per-account limit was reached ("Your account has reached the maximum number of certificates").
+    p12_path = File.join(Dir.tmpdir, "lexone_distribution.p12")
     begin
-      latest = latest_testflight_build_number(api_key: api_key, app_identifier: APP_IDENTIFIER)
-      local = get_build_number(xcodeproj: "LexOne.xcodeproj").to_i
-      increment_build_number(build_number: [latest + 1, local].max, xcodeproj: "LexOne.xcodeproj")
-
-      build_app(
-        workspace: "LexOne.xcworkspace",
-        scheme: "LexAyuda",
-        configuration: "Release",
-        export_method: "app-store",
-        # gym reuses these auth flags for -exportArchive; passing export_xcargs too duplicates them
-        xcargs: auth_args
-      )
-
-      upload_to_testflight(
-        api_key: api_key,
-        skip_waiting_for_build_processing: true
+      File.binwrite(p12_path, Base64.decode64(ENV["DIST_CERT_P12_BASE64"]))
+      import_certificate(
+        certificate_path: p12_path,
+        certificate_password: ENV["DIST_CERT_PASSWORD"],
+        keychain_name: is_ci ? "fastlane_tmp_keychain" : "login.keychain",
+        keychain_password: is_ci ? "" : nil
       )
     ensure
-      File.delete(key_path) if File.exist?(key_path)
+      File.delete(p12_path) if File.exist?(p12_path)
     end
+
+    # App Store profile for that certificate; created once if missing, reused afterwards.
+    get_provisioning_profile(
+      api_key: api_key,
+      app_identifier: APP_IDENTIFIER,
+      team_id: TEAM_ID
+    )
+    profile_name = lane_context[SharedValues::SIGH_NAME]
+
+    # Release only, on the CI checkout; Debug keeps automatic signing for local development.
+    update_code_signing_settings(
+      path: "LexOne.xcodeproj",
+      use_automatic_signing: false,
+      targets: [TARGET],
+      build_configurations: ["Release"],
+      team_id: TEAM_ID,
+      code_sign_identity: "Apple Distribution",
+      profile_name: profile_name
+    )
+
+    latest = latest_testflight_build_number(api_key: api_key, app_identifier: APP_IDENTIFIER)
+    local = get_build_number(xcodeproj: "LexOne.xcodeproj").to_i
+    increment_build_number(build_number: [latest + 1, local].max, xcodeproj: "LexOne.xcodeproj")
+
+    build_app(
+      workspace: "LexOne.xcworkspace",
+      scheme: TARGET,
+      configuration: "Release",
+      export_method: "app-store",
+      export_options: {
+        signingStyle: "manual",
+        provisioningProfiles: { APP_IDENTIFIER => profile_name }
+      }
+    )
+
+    upload_to_testflight(
+      api_key: api_key,
+      skip_waiting_for_build_processing: true
+    )
   end
 end

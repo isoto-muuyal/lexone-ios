@@ -438,5 +438,10 @@
     "calendar_case_reference": "Référence du dossier",
     "calendar_case_description": "Description",
     "calendar_case_reference_required": "Saisissez une référence",
-    "calendar_case_created": "Dossier créé. Le client peut le voir dans « Mes dossiers »."
+    "calendar_case_created": "Dossier créé. Le client peut le voir dans « Mes dossiers ».",
+    "my_plan": "Mon forfait",
+    "hint_plan": "Chargement…",
+    "plan_word": "Forfait",
+    "plan_trial": "Essai gratuit",
+    "plan_active_until": "actif jusqu'au"
 }

@@ -238,6 +238,7 @@
 		1B52FCF12F9931CC002B22CD /* ServiceListPage.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4014E7DE280E993900F5DE77 /* ServiceListPage.xib */; };
 		25990FC8893BF58AE0EC8114 /* PhoneVerification.swift in Sources */ = {isa = PBXBuildFile; fileRef = A39348B8190A295499854FDC /* PhoneVerification.swift */; };
 		64307466D8F0D15E0B8BF96B /* Pods_LexAyuda.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0DB7DEC23148FB94288DCD82 /* Pods_LexAyuda.framework */; };
+		7981DC532905EBFC07B40E41 /* PlanStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40ACC95172BC9BD9C6E06246 /* PlanStatus.swift */; };
 		8E0FB1C40F18460097F7AC51 /* ClientAppointmentsPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29171830CFF81DDC397640B9 /* ClientAppointmentsPage.swift */; };
 		A07A99A5618DEE7FC7DA646D /* ClientPortalModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA267D733CB67BF7B143AC95 /* ClientPortalModels.swift */; };
 		A3089A8FC09AC63C7900C68B /* CalendarSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC20E768B0A988DAB79D84EF /* CalendarSupport.swift */; };
@@ -510,6 +511,7 @@
 		4014E8E3280E993A00F5DE77 /* Averta-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Averta-Bold.ttf"; sourceTree = "<group>"; };
 		4014E8E5280E993A00F5DE77 /* Voice_record.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = Voice_record.wav; sourceTree = "<group>"; };
 		4050013F2813C31C00696911 /* LexOne.entitlements */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.entitlements; path = LexOne.entitlements; sourceTree = "<group>"; };
+		40ACC95172BC9BD9C6E06246 /* PlanStatus.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PlanStatus.swift; sourceTree = "<group>"; };
 		40FCBFAA28103A6D0044C092 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = Info.plist; path = LexOne/Info.plist; sourceTree = SOURCE_ROOT; };
 		47565A3500563DEB8E45DBD3 /* Pods-LexAyuda.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-LexAyuda.release.xcconfig"; path = "Target Support Files/Pods-LexAyuda/Pods-LexAyuda.release.xcconfig"; sourceTree = "<group>"; };
 		58DEDA37ABCAD290B5817F96 /* AgentChatPage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AgentChatPage.swift; sourceTree = "<group>"; };
@@ -1460,6 +1462,7 @@
 				4014E888280E993A00F5DE77 /* ProfilePage.xib */,
 				4014E889280E993A00F5DE77 /* menuCell */,
 				4014E88C280E993A00F5DE77 /* ProfilePage.swift */,
+				40ACC95172BC9BD9C6E06246 /* PlanStatus.swift */,
 			);
 			path = Profile;
 			sourceTree = "<group>";
@@ -2209,6 +2212,7 @@
 				A07A99A5618DEE7FC7DA646D /* ClientPortalModels.swift in Sources */,
 				8E0FB1C40F18460097F7AC51 /* ClientAppointmentsPage.swift in Sources */,
 				B8F5999320265EED1B88C34D /* ClientCasesPage.swift in Sources */,
+				7981DC532905EBFC07B40E41 /* PlanStatus.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

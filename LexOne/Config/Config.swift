@@ -102,6 +102,7 @@ let TASKER_PICTURE_UPLOAD = "tasker/profileupload"
 let TASKER_DASHBOARD_API = "tasker/dashboard"
 let TASKER_APPOINTMENTS_API = "tasker/appointments" // web API, see WEB_API_BASE_URL
 let LAWYERS_AGENT_API = "lawyers/agent" // web API: AI lawyer-matching chat
+let SUBSCRIPTION_ME_API = "subscription/me" // web API: current plan (read-only in the app)
 let TASKER_CASES_API = "tasker/cases" // web API: lawyer cases (POST creates, appointment_id links the client)
 let CLIENT_APPOINTMENTS_API = "user/appointments" // web API: client "Mis citas" (GET, PUT /:id/cancel)
 let CLIENT_CASES_API = "user/cases" // web API: client "Mis casos" (GET, GET /:case_id)

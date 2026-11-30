@@ -437,5 +437,10 @@
     "calendar_case_reference": "مرجع القضية",
     "calendar_case_description": "الوصف",
     "calendar_case_reference_required": "أدخل مرجع القضية",
-    "calendar_case_created": "تم إنشاء القضية. يمكن للعميل رؤيتها في \"قضاياي\"."
+    "calendar_case_created": "تم إنشاء القضية. يمكن للعميل رؤيتها في \"قضاياي\".",
+    "my_plan": "خطتي",
+    "hint_plan": "جارٍ التحميل…",
+    "plan_word": "خطة",
+    "plan_trial": "تجربة مجانية",
+    "plan_active_until": "فعالة حتى"
 }
