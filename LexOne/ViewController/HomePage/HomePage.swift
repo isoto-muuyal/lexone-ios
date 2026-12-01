@@ -40,6 +40,7 @@ class HomePage: UIViewController,UITableViewDelegate,UITableViewDataSource,banne
     override func viewWillAppear(_ animated: Bool) {
         self.notificationRedirection()
         self.updateTheme()
+        self.refreshBellDot()
     }
     
     override func viewDidLayoutSubviews() {
@@ -73,8 +74,8 @@ class HomePage: UIViewController,UITableViewDelegate,UITableViewDataSource,banne
         self.loader.color = PRIMARY_COLOR
         self.getDetails(offset: "0")
         self.addPullDownRefresh()
-        self.floatingView.backgroundColor = PRIMARY_COLOR
-        self.floatingView.elevation(radius: 30)
+        // The "+" (post a need) button is not part of the LexOne client flow.
+        self.floatingView.isHidden = true
         Utility.shared.updateDeviceToken()
         self.configBanner()
         self.addAgentPrompt()
@@ -107,7 +108,6 @@ class HomePage: UIViewController,UITableViewDelegate,UITableViewDataSource,banne
     }
     /// Tells the delegate an ad request loaded an ad.
     func adViewDidReceiveAd(_ bannerView: GADBannerView) {
-        self.view.bringSubviewToFront(self.floatingView)
     }
     func addPullDownRefresh() {
         let animator = DefaultRefreshAnimator(frame: CGRect(x: 0, y: 0, width: 24, height: 24))
@@ -117,8 +117,9 @@ class HomePage: UIViewController,UITableViewDelegate,UITableViewDataSource,banne
     }
     
     @IBAction func notificationBtnTapped(_ sender: Any) {
-        let notifyObj = NotificationPage()
-        self.navigationController?.pushViewController(notifyObj, animated: true)
+        let feed = NotificationsFeedPage()
+        feed.hidesBottomBarWhenPushed = true
+        self.navigationController?.pushViewController(feed, animated: true)
     }
     
     @IBAction func searchBtnTapped(_ sender: Any) {

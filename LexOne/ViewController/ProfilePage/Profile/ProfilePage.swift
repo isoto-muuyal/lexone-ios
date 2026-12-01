@@ -116,6 +116,8 @@ class ProfilePage: UIViewController,UITableViewDelegate,UITableViewDataSource,St
             self.addMenu(name: "my_tasks", icon: #imageLiteral(resourceName: "my_booking"),hint:"tasks_hint")
             let calendarIcon = UIImage(systemName: "calendar")?.withTintColor(TEXT_LITE_COLOR ?? .gray, renderingMode: .alwaysOriginal) ?? #imageLiteral(resourceName: "my_booking")
             self.addMenu(name: "my_calendar", icon: calendarIcon, hint: "hint_calendar")
+            let consultIcon = UIImage(systemName: "bubble.left.and.bubble.right")?.withTintColor(TEXT_LITE_COLOR ?? .gray, renderingMode: .alwaysOriginal) ?? #imageLiteral(resourceName: "my_task")
+            self.addMenu(name: "my_consultations", icon: consultIcon, hint: "hint_consultations")
             let planIcon = UIImage(systemName: "checkmark.seal")?.withTintColor(TEXT_LITE_COLOR ?? .gray, renderingMode: .alwaysOriginal) ?? #imageLiteral(resourceName: "my_certificate")
             self.addMenu(name: "my_plan", icon: planIcon, hint: "hint_plan")
             self.loadPlanStatus()
@@ -330,6 +332,10 @@ class ProfilePage: UIViewController,UITableViewDelegate,UITableViewDataSource,St
             let calendarObj = LawyerCalendarPage()
             calendarObj.hidesBottomBarWhenPushed = true
             self.navigationController?.pushViewController(calendarObj, animated: true)
+        }else if menu_name == "my_consultations" {
+            let consultObj = ConsultationsListPage()
+            consultObj.hidesBottomBarWhenPushed = true
+            self.navigationController?.pushViewController(consultObj, animated: true)
         }else if menu_name == "my_appointments" {
             let appointmentsObj = ClientAppointmentsPage()
             appointmentsObj.hidesBottomBarWhenPushed = true

@@ -40,6 +40,7 @@ class TaskerDetails: UIViewController,UITableViewDelegate,UITableViewDataSource 
     var viewType = String()
     var isHire = false
     private let availabilityBtn = UIButton(type: .system)
+    private let consultBtn = UIButton(type: .system)
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -134,7 +135,36 @@ class TaskerDetails: UIViewController,UITableViewDelegate,UITableViewDataSource 
             availabilityBtn.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -12),
             availabilityBtn.heightAnchor.constraint(equalToConstant: 50),
         ])
-        self.scrollView.contentInset.bottom = 80
+        // "Consultar" (written question) sits above "Ver disponibilidad y agendar", same style but outlined.
+        consultBtn.backgroundColor = BACKGROUND_COLOR
+        consultBtn.setTitleColor(PRIMARY_COLOR, for: .normal)
+        consultBtn.titleLabel?.font = subBold
+        consultBtn.setTitle(Utility.shared.localized("consult_lawyer", fallback: "Consultar"), for: .normal)
+        consultBtn.setImage(UIImage(systemName: "bubble.left.and.bubble.right"), for: .normal)
+        consultBtn.tintColor = PRIMARY_COLOR
+        consultBtn.imageEdgeInsets = UIEdgeInsets(top: 0, left: -8, bottom: 0, right: 0)
+        consultBtn.layer.cornerRadius = 10
+        consultBtn.layer.borderWidth = 1.5
+        consultBtn.layer.borderColor = PRIMARY_COLOR?.cgColor
+        consultBtn.isHidden = true
+        consultBtn.addTarget(self, action: #selector(consultBtnTapped), for: .touchUpInside)
+        consultBtn.translatesAutoresizingMaskIntoConstraints = false
+        self.view.addSubview(consultBtn)
+        NSLayoutConstraint.activate([
+            consultBtn.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 16),
+            consultBtn.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16),
+            consultBtn.bottomAnchor.constraint(equalTo: availabilityBtn.topAnchor, constant: -10),
+            consultBtn.heightAnchor.constraint(equalToConstant: 50),
+        ])
+        self.scrollView.contentInset.bottom = 140
+    }
+
+    @objc private func consultBtnTapped() {
+        let page = ConsultationsListPage()
+        page.taskerId = self.tasker_id
+        page.lawyerName = self.userDict.value(forKey: "name") as? String ?? ""
+        page.hidesBottomBarWhenPushed = true
+        self.navigationController?.pushViewController(page, animated: true)
     }
 
     @objc private func availabilityBtnTapped() {
@@ -249,6 +279,7 @@ class TaskerDetails: UIViewController,UITableViewDelegate,UITableViewDataSource 
                 self.setDetails()
                 self.scrollView.isHidden = false
                 self.availabilityBtn.isHidden = false
+                self.consultBtn.isHidden = false
                 
             }
             self.stopLoading()

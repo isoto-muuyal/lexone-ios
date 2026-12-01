@@ -41,8 +41,14 @@ class TaskerDashboard: UIViewController,GADBannerViewDelegate,CLLocationManagerD
     var isUpdate = true
     let UPDATE_INTERVAL = 5.0
 
+    // Notifications card (new appointments, cancellations, messages, cases needing attention)
+    let notificationsCard = MDCCard()
+    var notificationsCardHeight: CGFloat = 0
+    static let NOTIFICATIONS_MAX_ITEMS = 3
+
     // Upcoming activities (calendar appointments) card
     let activitiesCard = MDCCard()
+    var activitiesCardHeight: CGFloat = 0
     var activitiesShiftedViews: [(view: UIView, originalY: CGFloat)] = []
     static let ACTIVITIES_MAX_ITEMS = 3
     static let ACTIVITIES_DAYS_AHEAD = 30
@@ -188,8 +194,9 @@ class TaskerDashboard: UIViewController,GADBannerViewDelegate,CLLocationManagerD
     }
     
     @IBAction func notificationBtnTapped(_ sender: Any) {
-        let notifyObj = NotificationPage()
-        self.navigationController?.pushViewController(notifyObj, animated: true)
+        let feed = NotificationsFeedPage()
+        feed.hidesBottomBarWhenPushed = true
+        self.navigationController?.pushViewController(feed, animated: true)
     }
     
     @IBAction func paymentBtnTapped(_ sender: Any) {
@@ -677,12 +684,17 @@ extension TaskerDashboard {
         self.activitiesCard.elevation(radius: 15.0)
         self.activitiesCard.backgroundColor = BACKGROUND_COLOR
         self.containerScrollView.addSubview(self.activitiesCard)
+        self.notificationsCard.elevation(radius: 15.0)
+        self.notificationsCard.backgroundColor = BACKGROUND_COLOR
+        self.notificationsCard.isHidden = true
+        self.containerScrollView.addSubview(self.notificationsCard)
         self.containerScrollView.bringSubviewToFront(self.waitingView)
         self.renderActivities(nil)
     }
 
     func getUpcomingActivities() {
         guard let userID = LocalDefault.shared.userID() else { return }
+        self.refreshBellDot { [weak self] response in self?.renderNotifications(response) }
         let now = Date()
         let until = Calendar.current.date(byAdding: .day, value: TaskerDashboard.ACTIVITIES_DAYS_AHEAD, to: now) ?? now
         let query = [
@@ -785,8 +797,94 @@ extension TaskerDashboard {
         self.layoutActivitiesCard(height: height)
     }
 
+    /// Top of the dashboard: unread notifications and items needing attention (max 3).
+    /// Hidden when there is nothing new. Tapping opens the full feed.
+    func renderNotifications(_ response: NotificationsFeedResponse?) {
+        self.notificationsCard.subviews.forEach { $0.removeFromSuperview() }
+        var rows: [(title: String, detail: String, color: UIColor)] = []
+        for item in response?.attention ?? [] where rows.count < TaskerDashboard.NOTIFICATIONS_MAX_ITEMS {
+            let line = NotificationsFeed.line(for: item)
+            rows.append((line.title, line.detail, item.overdue == true ? .systemRed : .systemOrange))
+        }
+        for item in response?.notifications ?? [] where item.read == false && rows.count < TaskerDashboard.NOTIFICATIONS_MAX_ITEMS {
+            let line = NotificationsFeed.line(for: item)
+            rows.append((line.title, line.detail, PRIMARY_COLOR!))
+        }
+        guard !rows.isEmpty else {
+            self.notificationsCard.isHidden = true
+            self.notificationsCardHeight = 0
+            self.layoutTopCards()
+            return
+        }
+
+        let width = FULL_WIDTH - 30
+        var labels: [UILabel] = []
+        let titleLbl = UILabel()
+        titleLbl.config(color: TEXT_BLACK_COLOR!, font: subBold, align: .left, text: "")
+        titleLbl.text = Utility.shared.localized("notifications", fallback: "Notificaciones")
+        titleLbl.frame = CGRect(x: 15, y: 10, width: width - 130, height: 25)
+        labels.append(titleLbl)
+
+        let allLbl = UILabel()
+        allLbl.config(color: PRIMARY_COLOR!, font: smallReg, align: .right, text: "")
+        allLbl.text = Utility.shared.localized("notif_view_all", fallback: "Ver todas")
+        allLbl.frame = CGRect(x: width - 115, y: 10, width: 100, height: 25)
+        labels.append(allLbl)
+
+        var height: CGFloat = 45
+        for row in rows {
+            let dot = UIView(frame: CGRect(x: 15, y: height + 10, width: 8, height: 8))
+            dot.backgroundColor = row.color
+            dot.radius(value: 4)
+            self.notificationsCard.addSubview(dot)
+
+            let titleRow = UILabel()
+            titleRow.config(color: TEXT_BLACK_COLOR!, font: subReg, align: .left, text: "")
+            titleRow.text = row.title
+            titleRow.frame = CGRect(x: 32, y: height, width: width - 47, height: 24)
+            let detailRow = UILabel()
+            detailRow.config(color: TEXT_LITE_COLOR!, font: smallReg, align: .left, text: "")
+            detailRow.text = row.detail
+            detailRow.frame = CGRect(x: 32, y: height + 24, width: width - 47, height: 20)
+            labels.append(contentsOf: [titleRow, detailRow])
+            height += 54
+        }
+        height += 6
+        labels.forEach { self.notificationsCard.addSubview($0) }
+        if Utility.shared.isRTL() {
+            labels.forEach {
+                $0.transform = CGAffineTransform(scaleX: -1, y: 1)
+                $0.textAlignment = $0 === allLbl ? .left : .right
+            }
+        }
+
+        let tapArea = UIButton(type: .custom)
+        tapArea.frame = CGRect(x: 0, y: 0, width: width, height: height)
+        tapArea.addTarget(self, action: #selector(openNotificationsFeed), for: .touchUpInside)
+        self.notificationsCard.addSubview(tapArea)
+
+        self.notificationsCard.isHidden = false
+        self.notificationsCardHeight = height
+        self.layoutTopCards()
+    }
+
+    @objc func openNotificationsFeed() {
+        self.notificationBtnTapped(self)
+    }
+
     private func layoutActivitiesCard(height: CGFloat) {
-        let top: CGFloat = 10
+        self.activitiesCardHeight = height
+        self.layoutTopCards()
+    }
+
+    /// Notifications card (if any) on top, then upcoming activities, then the xib content.
+    private func layoutTopCards() {
+        var top: CGFloat = 10
+        if self.notificationsCardHeight > 0 {
+            self.notificationsCard.frame = CGRect(x: 15, y: top, width: FULL_WIDTH - 30, height: self.notificationsCardHeight)
+            top += self.notificationsCardHeight + 10
+        }
+        let height = self.activitiesCardHeight
         self.activitiesCard.frame = CGRect(x: 15, y: top, width: FULL_WIDTH - 30, height: height)
         let offset = top + height + 5
         var maxY: CGFloat = 0

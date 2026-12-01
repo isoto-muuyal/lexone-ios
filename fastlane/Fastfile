@@ -1,8 +1,5 @@
 default_platform(:ios)
 
-require "base64"
-require "tmpdir"
-
 APP_IDENTIFIER = "com.lexayuda.app"
 TEAM_ID = "YUNU37WGAX"
 TARGET = "LexAyuda"
@@ -15,7 +12,7 @@ platform :ios do
 
     required = %w[
       APP_STORE_CONNECT_KEY_ID APP_STORE_CONNECT_ISSUER_ID APP_STORE_CONNECT_KEY_CONTENT
-      DIST_CERT_P12_BASE64
+      MATCH_PASSWORD MATCH_GIT_URL
     ]
     required.each do |name|
       UI.user_error!("Missing environment variable #{name}") if ENV[name].to_s.strip.empty?
@@ -27,30 +24,23 @@ platform :ios do
       key_content: ENV["APP_STORE_CONNECT_KEY_CONTENT"]
     )
 
-    # Sign with the stored Apple Distribution certificate. Automatic (cloud) signing on a fresh
-    # runner created a new Apple Development certificate on every build until Apple's
-    # per-account limit was reached ("Your account has reached the maximum number of certificates").
-    p12_path = File.join(Dir.tmpdir, "lexone_distribution.p12")
-    begin
-      File.binwrite(p12_path, Base64.decode64(ENV["DIST_CERT_P12_BASE64"]))
-      import_certificate(
-        certificate_path: p12_path,
-        # Optional: GitHub cannot store an empty secret, so a .p12 exported without password has none.
-        certificate_password: ENV["DIST_CERT_PASSWORD"].to_s,
-        keychain_name: is_ci ? "fastlane_tmp_keychain" : "login.keychain",
-        keychain_password: is_ci ? "" : nil
-      )
-    ensure
-      File.delete(p12_path) if File.exist?(p12_path)
-    end
-
-    # App Store profile for that certificate; created once if missing, reused afterwards.
-    get_provisioning_profile(
+    # fastlane match: one Apple Distribution certificate + App Store profile, created through the
+    # API on the first run and stored encrypted (MATCH_PASSWORD) in the private MATCH_GIT_URL repo.
+    # Every later run downloads and reuses them, so CI never creates certificates again.
+    # (Automatic signing created a new Apple Development certificate per run until Apple's
+    # limit was reached: "Your account has reached the maximum number of certificates".)
+    # MATCH_GIT_BASIC_AUTHORIZATION = base64("github-user:token") for an https repo URL.
+    match(
+      type: "appstore",
       api_key: api_key,
-      app_identifier: APP_IDENTIFIER,
-      team_id: TEAM_ID
+      app_identifier: [APP_IDENTIFIER],
+      team_id: TEAM_ID,
+      git_url: ENV["MATCH_GIT_URL"],
+      git_basic_authorization: ENV["MATCH_GIT_BASIC_AUTHORIZATION"],
+      storage_mode: "git",
+      readonly: ENV["MATCH_READONLY"] == "true"
     )
-    profile_name = lane_context[SharedValues::SIGH_NAME]
+    profile_name = lane_context[SharedValues::MATCH_PROVISIONING_PROFILE_MAPPING][APP_IDENTIFIER]
 
     # Release only, on the CI checkout; Debug keeps automatic signing for local development.
     update_code_signing_settings(
