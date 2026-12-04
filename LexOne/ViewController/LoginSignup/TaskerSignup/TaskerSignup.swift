@@ -37,6 +37,9 @@ class TaskerSignup: UIViewController,UITextFieldDelegate,FUIAuthDelegate,CLLocat
     var lat = Double()
     var lon = Double()
     var mobileNumber = ""
+    /// Token from CedulaVerificationPage (valid 1 hour) and the name it was verified for.
+    private var cedulaToken: String?
+    private var cedulaVerifiedName: String?
     override func viewDidLoad() {
         super.viewDidLoad()
         // Do any additional setup after loading the view.
@@ -242,13 +245,33 @@ class TaskerSignup: UIViewController,UITextFieldDelegate,FUIAuthDelegate,CLLocat
             Utility.shared.showAlert(msg: "agree_terms_to_continue")
         }else{
             if Utility.shared.isConnectedToNetwork(){
-                self.signUpApiService()
+                self.verifyCedulaThenSignUp()
             }
         }
     }
+
+    /// The cédula must be verified for the exact name being registered.
+    func verifyCedulaThenSignUp() {
+        let name = (self.nameTF.text ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+        if let token = self.cedulaToken, self.cedulaVerifiedName == name {
+            self.signUpApiService(cedulaToken: token)
+            return
+        }
+        let cedulaPage = CedulaVerificationPage()
+        cedulaPage.fullName = name
+        cedulaPage.onVerified = { [weak self] token in
+            guard let self = self else { return }
+            self.cedulaToken = token
+            self.cedulaVerifiedName = name
+            self.signUpApiService(cedulaToken: token)
+        }
+        let nav = UINavigationController(rootViewController: cedulaPage)
+        nav.modalPresentationStyle = .fullScreen
+        self.present(nav, animated: true)
+    }
     
     //MARK: Signup api service
-    func signUpApiService()  {
+    func signUpApiService(cedulaToken: String)  {
         self.startLoading()
         let Obj = BaseAPI()
         let requestDict = NSMutableDictionary.init()
@@ -261,6 +284,7 @@ class TaskerSignup: UIViewController,UITextFieldDelegate,FUIAuthDelegate,CLLocat
         requestDict.setValue("iOS", forKey: "device_platform")
         requestDict.setValue(LocalDefault.shared.FCM(), forKey: "device_token")
         requestDict.setValue(Utility.shared.languageCode(), forKey: "language_type")
+        requestDict.setValue(cedulaToken, forKey: "cedula_token")
 
         if LocalDefault.shared.isLiveTrack() ?? false {
             requestDict.setValue(self.lat, forKey: "lat")
@@ -281,11 +305,19 @@ class TaskerSignup: UIViewController,UITextFieldDelegate,FUIAuthDelegate,CLLocat
                     let categoryObj =  CategoryPage()
                     categoryObj.viewType = "signup"
                     self.navigationController?.pushViewController(categoryObj, animated: true)
-                }else if login.status_code == 400{
-                    Utility.shared.serverAlert(msg: login.message!)
+                }else{
+                    // CEDULA_* errors (expired token, cédula taken meanwhile): verify again next time.
+                    let body = (try? JSONSerialization.jsonObject(with: response.data ?? Data())) as? [String: Any]
+                    if let errorCode = body?["error_code"] as? String, errorCode.hasPrefix("CEDULA") {
+                        self.cedulaToken = nil
+                        self.cedulaVerifiedName = nil
+                    }
+                    if let message = login.message {
+                        Utility.shared.serverAlert(msg: message)
+                    }
                 }
             }catch{
-                
+                print("tasker signup: unexpected response \(error)")
             }
         })
     }
