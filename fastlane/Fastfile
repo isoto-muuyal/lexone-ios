@@ -38,7 +38,9 @@ platform :ios do
       git_url: ENV["MATCH_GIT_URL"],
       git_basic_authorization: ENV["MATCH_GIT_BASIC_AUTHORIZATION"],
       storage_mode: "git",
-      readonly: ENV["MATCH_READONLY"] == "true"
+      # setup_ci sets MATCH_READONLY=true on CI, which blocks creating the first certificate.
+      # match only creates a certificate/profile when the repo has no valid one, so keep it writable.
+      readonly: false
     )
     profile_name = lane_context[SharedValues::MATCH_PROVISIONING_PROFILE_MAPPING][APP_IDENTIFIER]
 
