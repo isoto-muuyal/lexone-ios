@@ -17,7 +17,6 @@ class HomePage: UIViewController,UITableViewDelegate,UITableViewDataSource,banne
     @IBOutlet var loader: UIActivityIndicatorView!
     @IBOutlet var navigationView: UIView!
     @IBOutlet var homeTableView: UITableView!
-    @IBOutlet var floatingView: MDCCard!
     @IBOutlet var logo: UIImageView!
     @IBOutlet var searchBtn: UIButton!
     @IBOutlet var notificationBtn: UIButton!
@@ -45,9 +44,6 @@ class HomePage: UIViewController,UITableViewDelegate,UITableViewDataSource,banne
     
     override func viewDidLayoutSubviews() {
         self.navigationView.bottomRadius()
-        if !UIDevice.current.hasNotch{
-            self.floatingView.frame.origin.y = FULL_HEIGHT - 125
-        }
         let height = (tabBarController?.tabBar.frame.size.height)!+40
         bannerView.frame.origin.y = FULL_HEIGHT - height
     }
@@ -74,8 +70,6 @@ class HomePage: UIViewController,UITableViewDelegate,UITableViewDataSource,banne
         self.loader.color = PRIMARY_COLOR
         self.getDetails(offset: "0")
         self.addPullDownRefresh()
-        // The "+" (post a need) button is not part of the LexOne client flow.
-        self.floatingView.isHidden = true
         Utility.shared.updateDeviceToken()
         self.configBanner()
         self.addAgentPrompt()
@@ -333,12 +327,6 @@ class HomePage: UIViewController,UITableViewDelegate,UITableViewDataSource,banne
         print(homeDict)
     }
     
-    @IBAction func addNeedBtnTapped(_ sender: Any) {
-        LocalDefault.shared.removeCategory()
-        let needObj = PostNeeds()
-        needObj.viewFrom = "home"
-        self.navigationController?.pushViewController(needObj, animated: true)
-    }
     func recentTaskAct(cell: HomeRecentCell, index: Int) {
         let indexPath = self.homeTableView.indexPath(for: cell)
         let homeDict = self.homeArray.object(at: (indexPath?.row ?? 0)) as! NSDictionary

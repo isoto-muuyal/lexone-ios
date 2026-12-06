@@ -12,7 +12,6 @@
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="HomePage" customModule="iDemand" customModuleProvider="target">
             <connections>
                 <outlet property="bannerView" destination="Z0y-fm-lNx" id="mvC-wH-aVo"/>
-                <outlet property="floatingView" destination="6Ry-b4-rrL" id="EoS-KT-9Bh"/>
                 <outlet property="homeTableView" destination="XUB-3S-uEH" id="i8l-7i-DAE"/>
                 <outlet property="loader" destination="PTv-2m-7CT" id="jsn-gF-WZu"/>
                 <outlet property="logo" destination="wiT-kv-G3G" id="FHF-EQ-xFW"/>
@@ -84,22 +83,6 @@
                         </button>
                     </subviews>
                     <color key="backgroundColor" systemColor="systemRedColor"/>
-                </view>
-                <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="6Ry-b4-rrL" customClass="MDCCard">
-                    <rect key="frame" x="236" y="401" width="60" height="60"/>
-                    <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMinY="YES"/>
-                    <subviews>
-                        <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="43Q-mY-bPZ">
-                            <rect key="frame" x="0.0" y="0.0" width="60" height="60"/>
-                            <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxX="YES" flexibleMinY="YES" flexibleMaxY="YES"/>
-                            <inset key="imageEdgeInsets" minX="15" minY="15" maxX="15" maxY="15"/>
-                            <state key="normal" image="add_icon"/>
-                            <connections>
-                                <action selector="addNeedBtnTapped:" destination="-1" eventType="touchUpInside" id="sfQ-ny-s2x"/>
-                            </connections>
-                        </button>
-                    </subviews>
-                    <color key="backgroundColor" systemColor="darkTextColor"/>
                 </view>
                 <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" fixedFrame="YES" hidesWhenStopped="YES" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="PTv-2m-7CT">
                     <rect key="frame" x="150" y="274" width="20" height="20"/>
