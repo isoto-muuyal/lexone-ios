@@ -522,7 +522,7 @@
                                 <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="V6q-9G-8QT">
                                     <rect key="frame" x="0.0" y="161" width="375" height="55"/>
                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
-                                    <color key="backgroundColor" red="0.094117647060000004" green="0.56470588239999997" blue="0.53725490200000003" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                    <color key="backgroundColor" red="0.039215686270000001" green="0.12941176469999999" blue="0.30196078430000002" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                     <state key="normal" title="Pay">
                                         <color key="titleColor" name="TextWhite"/>
                                     </state>

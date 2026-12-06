@@ -30,22 +30,22 @@ let APP_FONT_SEMIBOLD = "Poppins-SemiBold"
 // ─────────────────────────────────────────────
 // MARK: - LexOne Color Palette  (§0 MobileBacklog)
 //
-//  Primary        #0313FC  – LexOne blue
-//  Primary Dark   #020CCC  – nav bar / status bar (-20 L from primary)
-//  Secondary      #AD9C1C  – gold accent
+//  Primary        #0A214D  – LexOne navy (web $lexNavy)
+//  Primary Dark   #050A14  – status bar / dark surfaces (web $lexDark)
+//  Secondary      #C09B4B  – gold accent (web $accentClr)
 //  Background     #FFFFFF  – white
-//  Success        #2E7D32  – rating / completed green
+//  Success        #228D27  – rating / completed green
 //  Error          #C62828  – cancel / error red
-//  Text black     #1A1A2E
-//  Text lite      #7B8794
+//  Text black     #0D1A26  (body text #314659)
+//  Text lite      #9CA4AB
 //  Text white     #FFFFFF
-//  Line/Separator #E0E4EA
+//  Line/Separator #E8EBF0
 // ─────────────────────────────────────────────
 
-let PRIMARY_COLOR:      UIColor? = UIColor(hex: "#0313FC")   // LexOne blue
-let PRIMARY_DARK_COLOR: UIColor? = UIColor(hex: "#020CCC")   // nav bar / status bar
-let SECONDARY_COLOR:    UIColor? = UIColor(hex: "#AD9C1C")   // gold accent
-let RATING_GREEN:       UIColor? = UIColor(hex: "#2E7D32")
+let PRIMARY_COLOR:      UIColor? = UIColor(hex: "#0A214D")   // LexOne navy
+let PRIMARY_DARK_COLOR: UIColor? = UIColor(hex: "#050A14")   // nav bar / status bar
+let SECONDARY_COLOR:    UIColor? = UIColor(hex: "#C09B4B")   // gold accent
+let RATING_GREEN:       UIColor? = UIColor(hex: "#228D27")
 let RED_COLOR:          UIColor? = UIColor(hex: "#C62828")
 
 let BACKGROUND_COLOR: UIColor? = UIColor(hex: "#FFFFFF")
@@ -55,15 +55,15 @@ let TEXT_BLACK_COLOR: UIColor? = {
         return UIColor { trait in
             trait.userInterfaceStyle == .dark
                 ? UIColor(hex: "#F5F7FA")!
-                : UIColor(hex: "#1A1A2E")!
+                : UIColor(hex: "#0D1A26")!
         }
     }
-    return UIColor(hex: "#1A1A2E")
+    return UIColor(hex: "#0D1A26")
 }()
 
 let TEXT_WHITE_COLOR: UIColor? = UIColor(hex: "#FFFFFF")
-let TEXT_LITE_COLOR:  UIColor? = UIColor(hex: "#7B8794")
-let LINE_COLOR:       UIColor? = UIColor(hex: "#E0E4EA")
+let TEXT_LITE_COLOR:  UIColor? = UIColor(hex: "#9CA4AB")
+let LINE_COLOR:       UIColor? = UIColor(hex: "#E8EBF0")
 
 // ─────────────────────────────────────────────
 // MARK: - Typography helpers
