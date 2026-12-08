@@ -463,6 +463,8 @@
     "notif_view_all": "Ver todas",
     "consult_lawyer": "Consultar",
     "consultations": "Consultas",
+    "my_crm": "CRM",
+    "hint_crm": "Administración de clientes: clientes, prospectos y agenda",
     "my_consultations": "Consultas",
     "hint_consultations": "Preguntas de tus clientes",
     "consult_new": "Nueva consulta",

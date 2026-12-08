@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		04E5EF3AAC84BDD3C361E7D5 /* Crm.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31767190114AAD90264916DF /* Crm.swift */; };
+		0E6B7A7DA6F7F8ADD1581E24 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = FD44708EECFEC51362C84EBE /* LaunchScreen.storyboard */; };
 		1B52FC0A2F9931CC002B22CD /* CompletedPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4014E84D280E993900F5DE77 /* CompletedPage.swift */; };
 		1B52FC0B2F9931CC002B22CD /* MyNeeds.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4014E7F4280E993900F5DE77 /* MyNeeds.swift */; };
 		1B52FC0C2F9931CC002B22CD /* MenuCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4014E88A280E993A00F5DE77 /* MenuCell.swift */; };
@@ -74,7 +76,6 @@
 		1B52FC4A2F9931CC002B22CD /* HireModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4014E7ED280E993900F5DE77 /* HireModel.swift */; };
 		1B52FC4B2F9931CC002B22CD /* PortfolioPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4014E87B280E993A00F5DE77 /* PortfolioPage.swift */; };
 		1B52FC4C2F9931CC002B22CD /* TaskerSignup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4014E79D280E993800F5DE77 /* TaskerSignup.swift */; };
-		1C3D0E5FA0B1C2D3E4F50002 /* CedulaVerificationPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C3D0E5FA0B1C2D3E4F50001 /* CedulaVerificationPage.swift */; };
 		1B52FC4D2F9931CC002B22CD /* MyServicesCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4014E866280E993900F5DE77 /* MyServicesCell.swift */; };
 		1B52FC4E2F9931CC002B22CD /* ImageCropperConfigurator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4014E8A5280E993A00F5DE77 /* ImageCropperConfigurator.swift */; };
 		1B52FC4F2F9931CC002B22CD /* AudioCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4014E819280E993900F5DE77 /* AudioCell.swift */; };
@@ -237,6 +238,7 @@
 		1B52FCEF2F9931CC002B22CD /* DescribeTask.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4014E7A8280E993800F5DE77 /* DescribeTask.xib */; };
 		1B52FCF02F9931CC002B22CD /* color.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4014E8D7280E993A00F5DE77 /* color.xcassets */; };
 		1B52FCF12F9931CC002B22CD /* ServiceListPage.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4014E7DE280E993900F5DE77 /* ServiceListPage.xib */; };
+		1C3D0E5FA0B1C2D3E4F50002 /* CedulaVerificationPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C3D0E5FA0B1C2D3E4F50001 /* CedulaVerificationPage.swift */; };
 		25990FC8893BF58AE0EC8114 /* PhoneVerification.swift in Sources */ = {isa = PBXBuildFile; fileRef = A39348B8190A295499854FDC /* PhoneVerification.swift */; };
 		64307466D8F0D15E0B8BF96B /* Pods_LexAyuda.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0DB7DEC23148FB94288DCD82 /* Pods_LexAyuda.framework */; };
 		7981DC532905EBFC07B40E41 /* PlanStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40ACC95172BC9BD9C6E06246 /* PlanStatus.swift */; };
@@ -281,10 +283,12 @@
 		1B7ACB9D302409EC009E27F0 /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
 		1B7ACB9E30240D7B009E27F0 /* PlanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanView.swift; sourceTree = "<group>"; };
 		1B88F1322E80772900D4FAC7 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		1C3D0E5FA0B1C2D3E4F50001 /* CedulaVerificationPage.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CedulaVerificationPage.swift; sourceTree = "<group>"; };
 		1E39167BF41B6CD958AFCC35 /* LawyerAvailabilityPage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LawyerAvailabilityPage.swift; sourceTree = "<group>"; };
 		247B38668D0840BE87580D54 /* ClientCasesPage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClientCasesPage.swift; sourceTree = "<group>"; };
 		29171830CFF81DDC397640B9 /* ClientAppointmentsPage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClientAppointmentsPage.swift; sourceTree = "<group>"; };
 		2DAC333D5D3C471159A5C662 /* NotificationsFeed.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NotificationsFeed.swift; sourceTree = "<group>"; };
+		31767190114AAD90264916DF /* Crm.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Crm.swift; sourceTree = "<group>"; };
 		4004F3062810151900565D19 /* AppDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		4014E78A280E993800F5DE77 /* Constant.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Constant.swift; sourceTree = "<group>"; };
 		4014E78B280E993800F5DE77 /* Config.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Config.swift; sourceTree = "<group>"; };
@@ -299,7 +303,6 @@
 		4014E79A280E993800F5DE77 /* LoginPage.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LoginPage.swift; sourceTree = "<group>"; };
 		4014E79C280E993800F5DE77 /* TaskerSignup.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = TaskerSignup.xib; sourceTree = "<group>"; };
 		4014E79D280E993800F5DE77 /* TaskerSignup.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TaskerSignup.swift; sourceTree = "<group>"; };
-		1C3D0E5FA0B1C2D3E4F50001 /* CedulaVerificationPage.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CedulaVerificationPage.swift; sourceTree = "<group>"; };
 		4014E79F280E993800F5DE77 /* ForgotPage.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ForgotPage.swift; sourceTree = "<group>"; };
 		4014E7A0280E993800F5DE77 /* ForgotPage.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = ForgotPage.xib; sourceTree = "<group>"; };
 		4014E7A2280E993800F5DE77 /* AlertPage.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AlertPage.swift; sourceTree = "<group>"; };
@@ -527,6 +530,7 @@
 		DA267D733CB67BF7B143AC95 /* ClientPortalModels.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClientPortalModels.swift; sourceTree = "<group>"; };
 		DAF0733A2CAFCA9900978CB7 /* Spanish.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = Spanish.json; sourceTree = "<group>"; };
 		FAE5C683EAE88F85B53D3934 /* Pods-LexAyuda.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-LexAyuda.debug.xcconfig"; path = "Target Support Files/Pods-LexAyuda/Pods-LexAyuda.debug.xcconfig"; sourceTree = "<group>"; };
+		FD44708EECFEC51362C84EBE /* LaunchScreen.storyboard */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -1323,6 +1327,7 @@
 				4014E873280E993900F5DE77 /* BrosweTask */,
 				4014E87A280E993900F5DE77 /* PortfolioPage */,
 				73286ED56CDD95F793E14D61 /* Calendar */,
+				A6E8A5E91290270D8C349E75 /* Crm */,
 			);
 			path = Tasker;
 			sourceTree = "<group>";
@@ -1734,6 +1739,7 @@
 				4014E8DC280E993A00F5DE77 /* Languages */,
 				4014E8E0280E993A00F5DE77 /* Font */,
 				4014E8E4280E993A00F5DE77 /* Sound */,
+				FD44708EECFEC51362C84EBE /* LaunchScreen.storyboard */,
 			);
 			name = Resource;
 			path = LexOne/Resource;
@@ -1808,6 +1814,15 @@
 			);
 			name = Consultations;
 			path = Consultations;
+			sourceTree = "<group>";
+		};
+		A6E8A5E91290270D8C349E75 /* Crm */ = {
+			isa = PBXGroup;
+			children = (
+				31767190114AAD90264916DF /* Crm.swift */,
+			);
+			name = Crm;
+			path = Crm;
 			sourceTree = "<group>";
 		};
 		ABF4C5E16EF04DD1A6769A3D /* Frameworks */ = {
@@ -1983,6 +1998,7 @@
 				1B52FCEF2F9931CC002B22CD /* DescribeTask.xib in Resources */,
 				1B52FCF02F9931CC002B22CD /* color.xcassets in Resources */,
 				1B52FCF12F9931CC002B22CD /* ServiceListPage.xib in Resources */,
+				0E6B7A7DA6F7F8ADD1581E24 /* LaunchScreen.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2248,6 +2264,7 @@
 				7981DC532905EBFC07B40E41 /* PlanStatus.swift in Sources */,
 				9CD8E1731CA47A68ACF5A959 /* NotificationsFeed.swift in Sources */,
 				FE48AEA31381A5819FF95AB0 /* Consultations.swift in Sources */,
+				04E5EF3AAC84BDD3C361E7D5 /* Crm.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2264,7 +2281,7 @@
 				CODE_SIGN_ENTITLEMENTS = LexOne/LexOne.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 9;
+				CURRENT_PROJECT_VERSION = 10;
 				DEVELOPMENT_TEAM = YUNU37WGAX;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "LexAyuda-Info.plist";
@@ -2277,6 +2294,7 @@
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Microphone access needed for send an audio record chat";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "For upload profile picture";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = NO;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIRequiredDeviceCapabilities = armv7;
 				INFOPLIST_KEY_UIRequiresFullScreen = YES;
 				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleLightContent;
@@ -2288,7 +2306,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.11;
+				MARKETING_VERSION = 1.0.12;
 				PRODUCT_BUNDLE_IDENTIFIER = com.lexayuda.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -2310,7 +2328,7 @@
 				CODE_SIGN_ENTITLEMENTS = LexOne/LexOne.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 9;
+				CURRENT_PROJECT_VERSION = 10;
 				DEVELOPMENT_TEAM = YUNU37WGAX;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "LexAyuda-Info.plist";
@@ -2323,6 +2341,7 @@
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Microphone access needed for send an audio record chat";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "For upload profile picture";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = NO;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIRequiredDeviceCapabilities = armv7;
 				INFOPLIST_KEY_UIRequiresFullScreen = YES;
 				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleLightContent;
@@ -2334,7 +2353,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.11;
+				MARKETING_VERSION = 1.0.12;
 				PRODUCT_BUNDLE_IDENTIFIER = com.lexayuda.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";

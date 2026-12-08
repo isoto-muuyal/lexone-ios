@@ -454,6 +454,8 @@
     "notif_view_all": "عرض الكل",
     "consult_lawyer": "استشارة",
     "consultations": "الاستشارات",
+    "my_crm": "CRM",
+    "hint_crm": "إدارة العملاء: العملاء والعملاء المحتملون والجدول",
     "my_consultations": "الاستشارات",
     "hint_consultations": "أسئلة عملائك",
     "consult_new": "استشارة جديدة",

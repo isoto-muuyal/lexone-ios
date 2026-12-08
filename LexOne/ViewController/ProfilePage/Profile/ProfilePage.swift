@@ -116,6 +116,8 @@ class ProfilePage: UIViewController,UITableViewDelegate,UITableViewDataSource,St
             self.addMenu(name: "my_tasks", icon: #imageLiteral(resourceName: "my_booking"),hint:"tasks_hint")
             let calendarIcon = UIImage(systemName: "calendar")?.withTintColor(TEXT_LITE_COLOR ?? .gray, renderingMode: .alwaysOriginal) ?? #imageLiteral(resourceName: "my_booking")
             self.addMenu(name: "my_calendar", icon: calendarIcon, hint: "hint_calendar")
+            let crmIcon = UIImage(systemName: "person.2.crop.square.stack")?.withTintColor(TEXT_LITE_COLOR ?? .gray, renderingMode: .alwaysOriginal) ?? #imageLiteral(resourceName: "my_task")
+            self.addMenu(name: "my_crm", icon: crmIcon, hint: "hint_crm")
             let consultIcon = UIImage(systemName: "bubble.left.and.bubble.right")?.withTintColor(TEXT_LITE_COLOR ?? .gray, renderingMode: .alwaysOriginal) ?? #imageLiteral(resourceName: "my_task")
             self.addMenu(name: "my_consultations", icon: consultIcon, hint: "hint_consultations")
             let planIcon = UIImage(systemName: "checkmark.seal")?.withTintColor(TEXT_LITE_COLOR ?? .gray, renderingMode: .alwaysOriginal) ?? #imageLiteral(resourceName: "my_certificate")
@@ -332,6 +334,10 @@ class ProfilePage: UIViewController,UITableViewDelegate,UITableViewDataSource,St
             let calendarObj = LawyerCalendarPage()
             calendarObj.hidesBottomBarWhenPushed = true
             self.navigationController?.pushViewController(calendarObj, animated: true)
+        }else if menu_name == "my_crm" {
+            let crmObj = CrmPage()
+            crmObj.hidesBottomBarWhenPushed = true
+            self.navigationController?.pushViewController(crmObj, animated: true)
         }else if menu_name == "my_consultations" {
             let consultObj = ConsultationsListPage()
             consultObj.hidesBottomBarWhenPushed = true

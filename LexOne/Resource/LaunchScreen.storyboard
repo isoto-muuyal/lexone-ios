@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="22505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" launchScreen="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="Lx1-Sp-Vc1">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22504"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Launch Screen: navy #0A214D, LexOne shield with the name below it.-->
+        <scene sceneID="Lx1-Sc-001">
+            <objects>
+                <viewController id="Lx1-Sp-Vc1" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="Lx1-Vw-001">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" image="splash_logo" translatesAutoresizingMaskIntoConstraints="NO" id="Lx1-Im-001">
+                                <rect key="frame" x="88.333333333333343" y="207.66666666666666" width="216.33333333333331" height="261"/>
+                            </imageView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="Lx1-Sa-001"/>
+                        <color key="backgroundColor" red="0.039215686274509803" green="0.12941176470588237" blue="0.30196078431372547" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstItem="Lx1-Im-001" firstAttribute="centerX" secondItem="Lx1-Vw-001" secondAttribute="centerX" id="Lx1-Cn-001"/>
+                            <constraint firstItem="Lx1-Im-001" firstAttribute="centerY" secondItem="Lx1-Vw-001" secondAttribute="centerY" id="Lx1-Cn-002"/>
+                            <constraint firstItem="Lx1-Im-001" firstAttribute="width" secondItem="Lx1-Vw-001" secondAttribute="width" multiplier="0.55" id="Lx1-Cn-003"/>
+                            <constraint firstItem="Lx1-Im-001" firstAttribute="width" secondItem="Lx1-Im-001" secondAttribute="height" multiplier="368:444" id="Lx1-Cn-004"/>
+                        </constraints>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Lx1-Fr-001" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="53" y="375"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="splash_logo" width="368" height="444"/>
+    </resources>
+</document>

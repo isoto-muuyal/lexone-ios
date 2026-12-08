@@ -455,6 +455,8 @@
     "notif_view_all": "Tout voir",
     "consult_lawyer": "Poser une question",
     "consultations": "Consultations",
+    "my_crm": "CRM",
+    "hint_crm": "Gestion des clients : clients, prospects et agenda",
     "my_consultations": "Consultations",
     "hint_consultations": "Questions de vos clients",
     "consult_new": "Nouvelle consultation",

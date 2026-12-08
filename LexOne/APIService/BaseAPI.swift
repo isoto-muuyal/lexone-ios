@@ -426,6 +426,19 @@ class BaseAPI: NSObject {
         self.sendWebJSON(method: .put, subURl: subURl, body: body, timeout: timeout, onComplete: onComplete)
     }
 
+    /// DELETE against the web API (no body). Same auth/401 behaviour as getWebDetails.
+    public func deleteWebJSON(subURl: String, timeout: TimeInterval = 60, onComplete: @escaping (Result<Data, Error>) -> Void) {
+        guard let url = URL(string: WEB_API_BASE_URL + subURl) else {
+            onComplete(.failure(URLError(.badURL)))
+            return
+        }
+        AF.request(url, method: .delete, headers: self.webHeaders(), requestModifier: { $0.timeoutInterval = timeout })
+            .validate(statusCode: 200..<300)
+            .responseData { response in
+                self.completeWeb(url: url, response: response, onComplete: onComplete)
+            }
+    }
+
     private func sendWebJSON(method: HTTPMethod, subURl: String, body: [String: Any], timeout: TimeInterval, onComplete: @escaping (Result<Data, Error>) -> Void) {
         guard let url = URL(string: WEB_API_BASE_URL + subURl) else {
             onComplete(.failure(URLError(.badURL)))

@@ -108,6 +108,10 @@ let SUBSCRIPTION_ME_API = "subscription/me" // web API: current plan (read-only 
 let TASKER_CASES_API = "tasker/cases" // web API: lawyer cases (POST creates, appointment_id links the client)
 let CLIENT_APPOINTMENTS_API = "user/appointments" // web API: client "Mis citas" (GET, PUT /:id/cancel)
 let CLIENT_CASES_API = "user/cases" // web API: client "Mis casos" (GET, GET /:case_id)
+let CRM_CLIENTS_API = "crm/clients" // web API: lawyer CRM clients (GET ?status=, GET /:crm_id)
+let CRM_LEADS_API = "crm/leads" // web API: lawyer CRM leads (GET)
+let CRM_CALENDAR_API = "crm/calendar" // web API: lawyer consolidated calendar (GET ?from&to)
+let CRM_FEED_API = "crm/calendar/feed" // web API: calendar feed for Google Calendar (GET, POST, DELETE)
 let MEDIA_UPLOAD_API = "tasker/mediaupload"
 let GET_MEDIA_API = "tasker/media"
 let DELETE_MEDIA_API = "tasker/deletemedia"
