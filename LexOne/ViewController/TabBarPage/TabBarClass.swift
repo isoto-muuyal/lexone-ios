@@ -38,9 +38,15 @@ class TabBarClass: UITabBarController,UITabBarControllerDelegate {
             appearance.configureWithOpaqueBackground()
             appearance.shadowImage = nil
             appearance.shadowColor = LINE_COLOR
+            appearance.stackedLayoutAppearance.selected.iconColor = NAV_SELECTED_COLOR
+            appearance.inlineLayoutAppearance.selected.iconColor = NAV_SELECTED_COLOR
+            appearance.compactInlineLayoutAppearance.selected.iconColor = NAV_SELECTED_COLOR
             tabBar.standardAppearance = appearance
             edgeInset = UIEdgeInsets.init(top: 10, left: 0, bottom: -5, right: 0)
         }
+
+        // Selected tab icons render as templates tinted legal blue (was baked-in green PNGs).
+        self.tabBar.tintColor = NAV_SELECTED_COLOR
 
         self.tabBarController?.navigationController?.navigationBar.isHidden = true
         self.navigationController?.setNavigationBarHidden(true, animated: false)
@@ -49,24 +55,24 @@ class TabBarClass: UITabBarController,UITabBarControllerDelegate {
         
         // USER PAGE
         let homeObj = HomePage()
-        homeObj.tabBarItem = UITabBarItem.init(title: nil, image: #imageLiteral(resourceName: "tab_home").withRenderingMode(.alwaysOriginal), selectedImage: #imageLiteral(resourceName: "tab_home_sel").withRenderingMode(.alwaysOriginal))
+        homeObj.tabBarItem = UITabBarItem.init(title: nil, image: #imageLiteral(resourceName: "tab_home").withRenderingMode(.alwaysOriginal), selectedImage: #imageLiteral(resourceName: "tab_home_sel").withRenderingMode(.alwaysTemplate))
         homeObj.tabBarItem.imageInsets = edgeInset
         
         // TASKER PAGE
         let dashboardObj = TaskerDashboard()
-        dashboardObj.tabBarItem = UITabBarItem.init(title: nil, image: #imageLiteral(resourceName: "tab_home").withRenderingMode(.alwaysOriginal), selectedImage: #imageLiteral(resourceName: "tab_home_sel").withRenderingMode(.alwaysOriginal))
+        dashboardObj.tabBarItem = UITabBarItem.init(title: nil, image: #imageLiteral(resourceName: "tab_home").withRenderingMode(.alwaysOriginal), selectedImage: #imageLiteral(resourceName: "tab_home_sel").withRenderingMode(.alwaysTemplate))
         dashboardObj.tabBarItem.imageInsets = edgeInset
         
         let browseObj = BrowseTaskPage()
-        browseObj.tabBarItem = UITabBarItem.init(title: nil, image: #imageLiteral(resourceName: "tab_browse").withRenderingMode(.alwaysOriginal), selectedImage: #imageLiteral(resourceName: "tab_browse_sel").withRenderingMode(.alwaysOriginal))
+        browseObj.tabBarItem = UITabBarItem.init(title: nil, image: #imageLiteral(resourceName: "tab_browse").withRenderingMode(.alwaysOriginal), selectedImage: #imageLiteral(resourceName: "tab_browse_sel").withRenderingMode(.alwaysTemplate))
         browseObj.tabBarItem.imageInsets = edgeInset
         
         let msgObj = MessagePage()
-        msgObj.tabBarItem = UITabBarItem.init(title: nil, image: #imageLiteral(resourceName: "tab_msg").withRenderingMode(.alwaysOriginal), selectedImage: #imageLiteral(resourceName: "tab_msg_sel").withRenderingMode(.alwaysOriginal))
+        msgObj.tabBarItem = UITabBarItem.init(title: nil, image: #imageLiteral(resourceName: "tab_msg").withRenderingMode(.alwaysOriginal), selectedImage: #imageLiteral(resourceName: "tab_msg_sel").withRenderingMode(.alwaysTemplate))
         msgObj.tabBarItem.imageInsets = edgeInset
         
         let profileObj = ProfilePage()
-        profileObj.tabBarItem = UITabBarItem.init(title: nil, image: #imageLiteral(resourceName: "tab_profile").withRenderingMode(.alwaysOriginal), selectedImage: #imageLiteral(resourceName: "tab_profile_sel").withRenderingMode(.alwaysOriginal))
+        profileObj.tabBarItem = UITabBarItem.init(title: nil, image: #imageLiteral(resourceName: "tab_profile").withRenderingMode(.alwaysOriginal), selectedImage: #imageLiteral(resourceName: "tab_profile_sel").withRenderingMode(.alwaysTemplate))
         profileObj.tabBarItem.imageInsets = edgeInset
 
         if LocalDefault().isUser()!{

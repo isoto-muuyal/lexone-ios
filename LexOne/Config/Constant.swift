@@ -30,6 +30,7 @@ let SENDER_INNER_BG = UIColor.init(named: "sender_inner_bg")
 let RECEIVER_BG = UIColor.init(named: "receiver_bg")
 let RECEIVER_INNER_BG = UIColor.init(named: "receiver_inner_bg")
 let RATING_GREEN = UIColor.init(named: "rating_green")
+let NAV_SELECTED_COLOR = UIColor.init(named: "nav_selected")!   // legal blue – selected tab icon
 let TEXT_BLACK_COLOR = UIColor.init(named: "TextBlack")
 let TEXT_BLUE_COLOR = UIColor.init(named: "TextBlue")
 let TEXT_WHITE_COLOR = UIColor.init(named: "TextWhite")
