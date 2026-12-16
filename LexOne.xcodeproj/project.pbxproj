@@ -241,6 +241,7 @@
 		1C3D0E5FA0B1C2D3E4F50002 /* CedulaVerificationPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C3D0E5FA0B1C2D3E4F50001 /* CedulaVerificationPage.swift */; };
 		25990FC8893BF58AE0EC8114 /* PhoneVerification.swift in Sources */ = {isa = PBXBuildFile; fileRef = A39348B8190A295499854FDC /* PhoneVerification.swift */; };
 		40789CE84DD45CA233D3487C /* ClientDocumentsPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18530000B6241A18D94653FE /* ClientDocumentsPage.swift */; };
+		41F1530260DB154D0A042730 /* DocumentPicking.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DA80CDCAC7CB4D0C54F7EA0 /* DocumentPicking.swift */; };
 		4C68DD10D9E55411F864E148 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C36D1D09AAD08C3C6DE73FC /* AppConfig.swift */; };
 		64307466D8F0D15E0B8BF96B /* Pods_LexAyuda.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0DB7DEC23148FB94288DCD82 /* Pods_LexAyuda.framework */; };
 		7981DC532905EBFC07B40E41 /* PlanStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40ACC95172BC9BD9C6E06246 /* PlanStatus.swift */; };
@@ -252,6 +253,7 @@
 		B8F5999320265EED1B88C34D /* ClientCasesPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 247B38668D0840BE87580D54 /* ClientCasesPage.swift */; };
 		D5D8DA2E5D9B721FF21273A3 /* SocialSignIn.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07B9F1AF081931A7E014D363 /* SocialSignIn.swift */; };
 		E2F57A3B5900314A7B5EEA57 /* LawyerCalendarPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A65DAE72900C4725764B4DDA /* LawyerCalendarPage.swift */; };
+		F98064E1B4D8FC166DF89AE6 /* LawyerCaseDocumentsPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7207C5C9D010848F15A7F352 /* LawyerCaseDocumentsPage.swift */; };
 		FDAA743F5B485B19C00A59F9 /* LawyerScheduleSettingsPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 178FC3FC56FA5C681A4BFD83 /* LawyerScheduleSettingsPage.swift */; };
 		FDB4A5515491A3CE56AA1D7D /* AgentChatPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58DEDA37ABCAD290B5817F96 /* AgentChatPage.swift */; };
 		FE48AEA31381A5819FF95AB0 /* Consultations.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11CDFFA151433B806E64A126 /* Consultations.swift */; };
@@ -294,6 +296,7 @@
 		29171830CFF81DDC397640B9 /* ClientAppointmentsPage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClientAppointmentsPage.swift; sourceTree = "<group>"; };
 		2DAC333D5D3C471159A5C662 /* NotificationsFeed.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NotificationsFeed.swift; sourceTree = "<group>"; };
 		31767190114AAD90264916DF /* Crm.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Crm.swift; sourceTree = "<group>"; };
+		3DA80CDCAC7CB4D0C54F7EA0 /* DocumentPicking.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DocumentPicking.swift; sourceTree = "<group>"; };
 		4004F3062810151900565D19 /* AppDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		4014E78A280E993800F5DE77 /* Constant.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Constant.swift; sourceTree = "<group>"; };
 		4014E78B280E993800F5DE77 /* Config.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Config.swift; sourceTree = "<group>"; };
@@ -529,6 +532,7 @@
 		40FCBFAA28103A6D0044C092 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = Info.plist; path = LexOne/Info.plist; sourceTree = SOURCE_ROOT; };
 		47565A3500563DEB8E45DBD3 /* Pods-LexAyuda.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-LexAyuda.release.xcconfig"; path = "Target Support Files/Pods-LexAyuda/Pods-LexAyuda.release.xcconfig"; sourceTree = "<group>"; };
 		58DEDA37ABCAD290B5817F96 /* AgentChatPage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AgentChatPage.swift; sourceTree = "<group>"; };
+		7207C5C9D010848F15A7F352 /* LawyerCaseDocumentsPage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LawyerCaseDocumentsPage.swift; sourceTree = "<group>"; };
 		A39348B8190A295499854FDC /* PhoneVerification.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PhoneVerification.swift; sourceTree = "<group>"; };
 		A65DAE72900C4725764B4DDA /* LawyerCalendarPage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LawyerCalendarPage.swift; sourceTree = "<group>"; };
 		AC20E768B0A988DAB79D84EF /* CalendarSupport.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CalendarSupport.swift; sourceTree = "<group>"; };
@@ -1828,6 +1832,7 @@
 			isa = PBXGroup;
 			children = (
 				31767190114AAD90264916DF /* Crm.swift */,
+				7207C5C9D010848F15A7F352 /* LawyerCaseDocumentsPage.swift */,
 			);
 			name = Crm;
 			path = Crm;
@@ -1848,6 +1853,7 @@
 				29171830CFF81DDC397640B9 /* ClientAppointmentsPage.swift */,
 				247B38668D0840BE87580D54 /* ClientCasesPage.swift */,
 				18530000B6241A18D94653FE /* ClientDocumentsPage.swift */,
+				3DA80CDCAC7CB4D0C54F7EA0 /* DocumentPicking.swift */,
 			);
 			path = ClientPortal;
 			sourceTree = "<group>";
@@ -2277,6 +2283,8 @@
 				4C68DD10D9E55411F864E148 /* AppConfig.swift in Sources */,
 				9C10AD733824318F14488833 /* ClientNotificationRouting.swift in Sources */,
 				40789CE84DD45CA233D3487C /* ClientDocumentsPage.swift in Sources */,
+				41F1530260DB154D0A042730 /* DocumentPicking.swift in Sources */,
+				F98064E1B4D8FC166DF89AE6 /* LawyerCaseDocumentsPage.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

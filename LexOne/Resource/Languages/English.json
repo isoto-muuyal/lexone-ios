@@ -498,5 +498,14 @@
     "documents_from_files": "Files (PDF, Word)",
     "documents_from_photos": "Photos",
     "documents_too_big": "The file is larger than 25 MB.",
-    "documents_delete_confirm": "Delete this document?"
+    "documents_delete_confirm": "Delete this document?",
+    "request_constancia": "Request Professional Status Certificate",
+    "case_documents": "Case documents",
+    "case_documents_empty": "This case has no documents yet. Tap + to upload one.",
+    "case_share_hint": "Turn on \"Client\" so your client sees the document in \"My documents\".",
+    "case_share_no_client": "To share documents, create the case from the client's appointment.",
+    "case_share_client": "Client",
+    "case_document_type": "Document type",
+    "case_document_type_placeholder": "E.g. Contract, Lawsuit, ID",
+    "case_document_default_type": "Document"
 }

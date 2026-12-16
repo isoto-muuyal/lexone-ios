@@ -13,8 +13,6 @@
 //
 
 import UIKit
-import UniformTypeIdentifiers
-import PhotosUI
 
 struct ClientOwnDocument: Decodable {
     let document_id: String?
@@ -48,8 +46,6 @@ struct SignedURLResponse: Decodable {
 
 final class ClientDocumentsPage: UIViewController {
 
-    private static let MAX_BYTES = 25 * 1024 * 1024
-
     /// Tab root (client tab bar): no back button.
     var isTabRoot = false
 
@@ -60,6 +56,9 @@ final class ClientDocumentsPage: UIViewController {
     private var mine: [ClientOwnDocument] = []
     private var shared: [ClientSharedDocument] = []
     private var isBusy = false
+    private lazy var picker = DocumentPickerCoordinator(presenter: self) { [weak self] file in
+        self?.upload(data: file.data, fileName: file.fileName, mimeType: file.mimeType)
+    }
 
     private var showingMine: Bool { segment.selectedSegmentIndex == 0 }
 
@@ -165,41 +164,10 @@ final class ClientDocumentsPage: UIViewController {
     // MARK: Upload
 
     @objc private func addTapped(_ sender: UIButton) {
-        let sheet = UIAlertController(title: Utility.shared.localized("documents_upload", fallback: "Subir documento"), message: nil, preferredStyle: .actionSheet)
-        sheet.addAction(UIAlertAction(title: Utility.shared.localized("documents_from_files", fallback: "Archivos (PDF, Word)"), style: .default) { [weak self] _ in
-            self?.pickFile()
-        })
-        sheet.addAction(UIAlertAction(title: Utility.shared.localized("documents_from_photos", fallback: "Fotos"), style: .default) { [weak self] _ in
-            self?.pickPhoto()
-        })
-        sheet.addAction(UIAlertAction(title: Utility.shared.localized("cancel", fallback: "Cancelar"), style: .cancel))
-        sheet.popoverPresentationController?.sourceView = sender
-        present(sheet, animated: true)
-    }
-
-    private func pickFile() {
-        var types: [UTType] = [.pdf, .jpeg, .png, .heic]
-        if let doc = UTType(filenameExtension: "doc") { types.append(doc) }
-        if let docx = UTType(filenameExtension: "docx") { types.append(docx) }
-        let picker = UIDocumentPickerViewController(forOpeningContentTypes: types, asCopy: true)
-        picker.delegate = self
-        present(picker, animated: true)
-    }
-
-    private func pickPhoto() {
-        var config = PHPickerConfiguration()
-        config.filter = .images
-        config.selectionLimit = 1
-        let picker = PHPickerViewController(configuration: config)
-        picker.delegate = self
-        present(picker, animated: true)
+        picker.present(from: sender)
     }
 
     private func upload(data: Data, fileName: String, mimeType: String) {
-        guard data.count <= ClientDocumentsPage.MAX_BYTES else {
-            showCalendarMessage(Utility.shared.localized("documents_too_big", fallback: "El archivo supera 25 MB."))
-            return
-        }
         guard !isBusy else { return }
         isBusy = true
         loader.startAnimating()
@@ -217,18 +185,6 @@ final class ClientDocumentsPage: UIViewController {
             }
             self.segment.selectedSegmentIndex = 0
             self.load()
-        }
-    }
-
-    static func mimeType(forExtension ext: String) -> String {
-        switch ext.lowercased() {
-        case "pdf": return "application/pdf"
-        case "jpg", "jpeg": return "image/jpeg"
-        case "png": return "image/png"
-        case "heic": return "image/heic"
-        case "doc": return "application/msword"
-        case "docx": return "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-        default: return "application/octet-stream"
         }
     }
 
@@ -315,36 +271,5 @@ extension ClientDocumentsPage: UITableViewDataSource, UITableViewDelegate {
             done(true)
         }
         return UISwipeActionsConfiguration(actions: [delete])
-    }
-}
-
-extension ClientDocumentsPage: UIDocumentPickerDelegate {
-    func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
-        guard let url = urls.first else { return }
-        do {
-            let data = try Data(contentsOf: url)
-            upload(data: data, fileName: url.lastPathComponent, mimeType: ClientDocumentsPage.mimeType(forExtension: url.pathExtension))
-        } catch {
-            print("CLIENT DOCUMENTS read error: \(error)")
-            showCalendarMessage(nil)
-        }
-    }
-}
-
-extension ClientDocumentsPage: PHPickerViewControllerDelegate {
-    func picker(_ picker: PHPickerViewController, didFinishPicking results: [PHPickerResult]) {
-        picker.dismiss(animated: true)
-        guard let provider = results.first?.itemProvider, provider.canLoadObject(ofClass: UIImage.self) else { return }
-        provider.loadObject(ofClass: UIImage.self) { [weak self] object, error in
-            DispatchQueue.main.async {
-                guard let image = object as? UIImage, let data = image.jpegData(compressionQuality: 0.85) else {
-                    if let error = error { print("CLIENT DOCUMENTS photo error: \(error)") }
-                    self?.showCalendarMessage(nil)
-                    return
-                }
-                let name = "foto_\(Int(Date().timeIntervalSince1970)).jpg"
-                self?.upload(data: data, fileName: name, mimeType: "image/jpeg")
-            }
-        }
     }
 }

@@ -594,6 +594,7 @@ extension CrmClientDetailPage: UITableViewDataSource, UITableViewDelegate {
                 subtitle: CrmText.date(cas.created_date),
                 detail: cas.description ?? "",
                 status: CrmText.caseStatus(cas.status))
+            cell.accessoryType = .disclosureIndicator
             return cell
         default:
             let appointment = client!.appointments![indexPath.row]
@@ -609,6 +610,15 @@ extension CrmClientDetailPage: UITableViewDataSource, UITableViewDelegate {
 
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
+        if Section(rawValue: indexPath.section) == .cases, let cas = client?.cases?[indexPath.row] {
+            // Case documents, with the "Cliente" share switch.
+            let page = LawyerCaseDocumentsPage()
+            page.caseId = cas.case_id
+            page.reference = cas.reference_id ?? ""
+            page.hidesBottomBarWhenPushed = true
+            navigationController?.pushViewController(page, animated: true)
+            return
+        }
         guard Section(rawValue: indexPath.section) == .contact, let url = contactRows[indexPath.row].url else { return }
         UIApplication.shared.open(url)
     }

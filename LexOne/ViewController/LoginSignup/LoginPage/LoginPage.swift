@@ -35,9 +35,9 @@ class LoginPage: UIViewController ,UITextFieldDelegate,ASAuthorizationController
     
     @IBOutlet var arrowIcon: UIImageView!
     @IBOutlet var googleBtn: UIButton!
-    /// "Solicitar certificación": link set by the admin; hidden until one is configured.
-    private let certificationBtn = UIButton(type: .system)
-    private var certificationURL: URL?
+    /// Bottom buttons with links set by the admin (Admin → Configuración); hidden until configured:
+    /// "Solicitar certificación" (#48) and "Solicitar Constancia de Situación Profesional" (#55).
+    private var linkButtons: [(button: UIButton, url: URL)] = []
     var login_type = String()
     var login_id = String()
     var isAgree = false
@@ -51,9 +51,11 @@ class LoginPage: UIViewController ,UITextFieldDelegate,ASAuthorizationController
     }
     override func viewDidLayoutSubviews() {
         self.scrollView.contentSize = CGSize.init(width: FULL_WIDTH, height: self.signupLbl.frame.origin.y+50)
-        if self.certificationURL != nil {
-            self.certificationBtn.frame = CGRect(x: 20, y: self.signupLbl.frame.maxY + 16, width: FULL_WIDTH - 40, height: 44)
-            self.scrollView.contentSize.height = self.certificationBtn.frame.maxY + 30
+        var linkY = self.signupLbl.frame.maxY + 16
+        for item in self.linkButtons {
+            item.button.frame = CGRect(x: 20, y: linkY, width: FULL_WIDTH - 40, height: 48)
+            linkY = item.button.frame.maxY + 10
+            self.scrollView.contentSize.height = item.button.frame.maxY + 30
         }
         self.navigationView.bottomRadius()
         self.checkRTL()
@@ -98,25 +100,34 @@ class LoginPage: UIViewController ,UITextFieldDelegate,ASAuthorizationController
     }
     //initial setup
     private func setupCertificationButton() {
-        certificationBtn.setTitle(Utility.shared.localized("request_certification", fallback: "Solicitar certificación"), for: .normal)
-        certificationBtn.setTitleColor(PRIMARY_COLOR, for: .normal)
-        certificationBtn.titleLabel?.font = subBold
-        certificationBtn.layer.cornerRadius = 10
-        certificationBtn.layer.borderWidth = 1.5
-        certificationBtn.layer.borderColor = PRIMARY_COLOR?.cgColor
-        certificationBtn.isHidden = true
-        certificationBtn.addTarget(self, action: #selector(certificationTapped), for: .touchUpInside)
-        scrollView.addSubview(certificationBtn)
-        AppConfig.certificationURL { [weak self] url in
+        AppConfig.loginLinks { [weak self] links in
             guard let self = self else { return }
-            self.certificationURL = url
-            self.certificationBtn.isHidden = url == nil
+            self.linkButtons.forEach { $0.button.removeFromSuperview() }
+            self.linkButtons = [
+                (links.certification, Utility.shared.localized("request_certification", fallback: "Solicitar certificación")),
+                (links.constancia, Utility.shared.localized("request_constancia", fallback: "Solicitar Constancia de Situación Profesional")),
+            ].compactMap { url, title in url.map { (self.makeLinkButton(title: title), $0) } }
+            self.linkButtons.forEach { self.scrollView.addSubview($0.button) }
             self.view.setNeedsLayout()
         }
     }
 
-    @objc private func certificationTapped() {
-        guard let url = certificationURL else { return }
+    private func makeLinkButton(title: String) -> UIButton {
+        let button = UIButton(type: .system)
+        button.setTitle(title, for: .normal)
+        button.setTitleColor(PRIMARY_COLOR, for: .normal)
+        button.titleLabel?.font = subBold
+        button.titleLabel?.numberOfLines = 2
+        button.titleLabel?.textAlignment = .center
+        button.layer.cornerRadius = 10
+        button.layer.borderWidth = 1.5
+        button.layer.borderColor = PRIMARY_COLOR?.cgColor
+        button.addTarget(self, action: #selector(linkTapped(_:)), for: .touchUpInside)
+        return button
+    }
+
+    @objc private func linkTapped(_ sender: UIButton) {
+        guard let url = linkButtons.first(where: { $0.button === sender })?.url else { return }
         openInAppBrowser(url)
     }
 

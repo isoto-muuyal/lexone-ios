@@ -14,6 +14,13 @@ import SDWebImage
 struct AppConfigResponse: Decodable {
     let status_code: Int?
     let certification_url: String?
+    let constancia_url: String?
+}
+
+/// Links for the buttons at the bottom of the login screen (nil = not configured, button hidden).
+struct LoginLinks {
+    let certification: URL?   // "Solicitar certificación" (backlog #48)
+    let constancia: URL?      // "Solicitar Constancia de Situación Profesional" (backlog #55)
 }
 
 struct HomeBanner: Decodable {
@@ -28,16 +35,17 @@ struct HomeBannersResponse: Decodable {
 }
 
 enum AppConfig {
-    /// Certification link set by the admin, or nil when none is configured (button stays hidden).
-    static func certificationURL(onComplete: @escaping (URL?) -> Void) {
+    /// Login-screen links set by the admin (Admin → Configuración).
+    static func loginLinks(onComplete: @escaping (LoginLinks) -> Void) {
         BaseAPI().getWebDetails(subURl: APP_CONFIG_API) { result in
             guard case .success(let data) = result,
                   let response = try? JSONDecoder().decode(AppConfigResponse.self, from: data),
                   response.status_code == 200 else {
-                onComplete(nil)
+                onComplete(LoginLinks(certification: nil, constancia: nil))
                 return
             }
-            onComplete(safeWebURL(response.certification_url))
+            onComplete(LoginLinks(certification: safeWebURL(response.certification_url),
+                                  constancia: safeWebURL(response.constancia_url)))
         }
     }
 

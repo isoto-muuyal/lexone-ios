@@ -498,5 +498,14 @@
     "documents_from_files": "Fichiers (PDF, Word)",
     "documents_from_photos": "Photos",
     "documents_too_big": "Le fichier dépasse 25 Mo.",
-    "documents_delete_confirm": "Supprimer ce document ?"
+    "documents_delete_confirm": "Supprimer ce document ?",
+    "request_constancia": "Demander l'attestation de situation professionnelle",
+    "case_documents": "Documents du dossier",
+    "case_documents_empty": "Ce dossier n'a pas encore de documents. Touchez + pour en ajouter.",
+    "case_share_hint": "Activez « Client » pour que votre client voie le document dans « Mes documents ».",
+    "case_share_no_client": "Pour partager des documents, créez le dossier depuis le rendez-vous du client.",
+    "case_share_client": "Client",
+    "case_document_type": "Type de document",
+    "case_document_type_placeholder": "Ex. Contrat, Plainte, Pièce d'identité",
+    "case_document_default_type": "Document"
 }

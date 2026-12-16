@@ -506,5 +506,14 @@
     "documents_from_files": "Archivos (PDF, Word)",
     "documents_from_photos": "Fotos",
     "documents_too_big": "El archivo supera 25 MB.",
-    "documents_delete_confirm": "¿Eliminar este documento?"
+    "documents_delete_confirm": "¿Eliminar este documento?",
+    "request_constancia": "Solicitar Constancia de Situación Profesional",
+    "case_documents": "Documentos del caso",
+    "case_documents_empty": "Este caso aún no tiene documentos. Toca + para subir uno.",
+    "case_share_hint": "Activa \"Cliente\" para que tu cliente vea el documento en \"Mis documentos\".",
+    "case_share_no_client": "Para compartir documentos, crea el caso desde la cita del cliente.",
+    "case_share_client": "Cliente",
+    "case_document_type": "Tipo de documento",
+    "case_document_type_placeholder": "Ej. Contrato, Demanda, Identificación",
+    "case_document_default_type": "Documento"
 }
