@@ -76,9 +76,18 @@ class TabBarClass: UITabBarController,UITabBarControllerDelegate {
         profileObj.tabBarItem.imageInsets = edgeInset
 
         if LocalDefault().isUser()!{
-            // Client tabs: categories/services tab removed; categories stay reachable
-            // from Home ("view all") and the AI agent on Home replaces browsing.
-            self.viewControllers = [homeObj,msgObj,profileObj]
+            // Client tabs: 1) AI lawyer chat as home (admin banners on top), 2) "Mis documentos",
+            // 3) messages, 4) profile. The old category home (HomePage) is no longer a tab.
+            let chatHome = AgentChatPage()
+            chatHome.isHomeTab = true
+            chatHome.tabBarItem = homeObj.tabBarItem
+            let documentsObj = ClientDocumentsPage()
+            documentsObj.isTabRoot = true
+            let docsIcon = UIImage(systemName: "doc.text")
+            documentsObj.tabBarItem = UITabBarItem(title: nil, image: docsIcon?.withTintColor(TEXT_LITE_COLOR ?? .gray, renderingMode: .alwaysOriginal),
+                                                   selectedImage: UIImage(systemName: "doc.text.fill")?.withRenderingMode(.alwaysTemplate))
+            documentsObj.tabBarItem.imageInsets = edgeInset
+            self.viewControllers = [chatHome,documentsObj,msgObj,profileObj]
         }else{
             self.viewControllers = [dashboardObj,browseObj,msgObj,profileObj]
         }

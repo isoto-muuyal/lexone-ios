@@ -146,13 +146,14 @@ extension UIViewController {
 
     /// Blue header with back button and title, pinned to the top. Returns the header view.
     @discardableResult
-    func addCalendarHeader(title: String, backAction: Selector, rightButton: UIButton? = nil) -> UIView {
+    func addCalendarHeader(title: String, backAction: Selector, rightButton: UIButton? = nil, showsBack: Bool = true) -> UIView {
         let headerView = UIView()
         headerView.backgroundColor = PRIMARY_COLOR
         let backButton = UIButton(type: .system)
         backButton.setImage(UIImage(systemName: "chevron.left"), for: .normal)
         backButton.tintColor = .white
         backButton.addTarget(self, action: backAction, for: .touchUpInside)
+        backButton.isHidden = !showsBack
         let titleLbl = UILabel()
         titleLbl.config(color: TEXT_WHITE_COLOR!, font: headBold, align: .center, text: "")
         titleLbl.text = title

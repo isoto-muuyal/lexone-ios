@@ -464,5 +464,16 @@
     "consult_first_hint": "اكتب سؤالك. سيرد المحامي هنا وستصلك إشعار.",
     "consult_placeholder": "اكتب رسالتك…",
     "consult_closed": "مغلقة",
-    "notif_consultation": "رسالة استشارة جديدة"
+    "notif_consultation": "رسالة استشارة جديدة",
+    "request_certification": "طلب الاعتماد",
+    "my_documents": "مستنداتي",
+    "documents_mine": "ملفاتي",
+    "documents_shared": "من محاميّ",
+    "documents_empty_mine": "لا توجد مستندات بعد. اضغط + لرفع ملف PDF أو صورة أو Word.",
+    "documents_empty_shared": "لم يشارك محاموك أي مستندات معك بعد.",
+    "documents_upload": "رفع مستند",
+    "documents_from_files": "الملفات (PDF، Word)",
+    "documents_from_photos": "الصور",
+    "documents_too_big": "حجم الملف يتجاوز 25 ميغابايت.",
+    "documents_delete_confirm": "حذف هذا المستند؟"
 }

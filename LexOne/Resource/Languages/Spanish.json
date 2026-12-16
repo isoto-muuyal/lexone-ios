@@ -495,5 +495,16 @@
     "cedula_not_law": "La cédula no corresponde a una licenciatura en Derecho.",
     "cedula_already_registered": "Esta cédula ya está registrada en otra cuenta.",
     "cedula_too_many": "Demasiados intentos. Intenta de nuevo en unos minutos.",
-    "cedula_service_unavailable": "No pudimos verificar la cédula en este momento. Intenta más tarde."
+    "cedula_service_unavailable": "No pudimos verificar la cédula en este momento. Intenta más tarde.",
+    "request_certification": "Solicitar certificación",
+    "my_documents": "Mis documentos",
+    "documents_mine": "Mis archivos",
+    "documents_shared": "De mis abogados",
+    "documents_empty_mine": "Aún no tienes documentos. Toca + para subir un PDF, foto o Word.",
+    "documents_empty_shared": "Tus abogados aún no han compartido documentos contigo.",
+    "documents_upload": "Subir documento",
+    "documents_from_files": "Archivos (PDF, Word)",
+    "documents_from_photos": "Fotos",
+    "documents_too_big": "El archivo supera 25 MB.",
+    "documents_delete_confirm": "¿Eliminar este documento?"
 }

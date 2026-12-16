@@ -487,5 +487,16 @@
     "cedula_not_law": "The cédula is not for a law degree.",
     "cedula_already_registered": "This cédula is already registered to another account.",
     "cedula_too_many": "Too many attempts. Try again in a few minutes.",
-    "cedula_service_unavailable": "We could not verify the cédula right now. Try again later."
+    "cedula_service_unavailable": "We could not verify the cédula right now. Try again later.",
+    "request_certification": "Request certification",
+    "my_documents": "My documents",
+    "documents_mine": "My files",
+    "documents_shared": "From my lawyers",
+    "documents_empty_mine": "You have no documents yet. Tap + to upload a PDF, photo or Word file.",
+    "documents_empty_shared": "Your lawyers have not shared documents with you yet.",
+    "documents_upload": "Upload document",
+    "documents_from_files": "Files (PDF, Word)",
+    "documents_from_photos": "Photos",
+    "documents_too_big": "The file is larger than 25 MB.",
+    "documents_delete_confirm": "Delete this document?"
 }

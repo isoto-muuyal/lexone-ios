@@ -487,5 +487,16 @@
     "cedula_not_law": "La cédula ne correspond pas à un diplôme de droit.",
     "cedula_already_registered": "Cette cédula est déjà enregistrée sur un autre compte.",
     "cedula_too_many": "Trop de tentatives. Réessayez dans quelques minutes.",
-    "cedula_service_unavailable": "Impossible de vérifier la cédula pour le moment. Réessayez plus tard."
+    "cedula_service_unavailable": "Impossible de vérifier la cédula pour le moment. Réessayez plus tard.",
+    "request_certification": "Demander la certification",
+    "my_documents": "Mes documents",
+    "documents_mine": "Mes fichiers",
+    "documents_shared": "De mes avocats",
+    "documents_empty_mine": "Aucun document. Touchez + pour importer un PDF, une photo ou un Word.",
+    "documents_empty_shared": "Vos avocats n'ont pas encore partagé de documents.",
+    "documents_upload": "Importer un document",
+    "documents_from_files": "Fichiers (PDF, Word)",
+    "documents_from_photos": "Photos",
+    "documents_too_big": "Le fichier dépasse 25 Mo.",
+    "documents_delete_confirm": "Supprimer ce document ?"
 }

@@ -66,12 +66,16 @@ final class AgentChatPage: UIViewController {
 
     /// Optional first message (typed on Home); sent automatically on open.
     var initialMessage: String?
+    /// Client home tab: no back button, bell (notifications) in the header and admin banners on top.
+    var isHomeTab = false
 
     private var items: [Item] = []
     private var isLoading = false
     private var previousKeyboardManagerState = true
 
     private let headerView = UIView()
+    private let bannerStrip = HomeBannerStrip()
+    private var bannerHeight: NSLayoutConstraint?
     private let tableView = UITableView(frame: .zero, style: .plain)
     private let inputBar = UIView()
     private let inputField = UITextField()
@@ -83,8 +87,13 @@ final class AgentChatPage: UIViewController {
         super.viewDidLoad()
         self.view.backgroundColor = BACKGROUND_COLOR
         self.buildHeader()
+        self.buildBannerStrip()
         self.buildInputBar()
         self.buildTable()
+        if self.isHomeTab {
+            Utility.shared.updateDeviceToken()
+            self.loadBanners()
+        }
         self.items.append(.agent(Utility.shared.localized("agent_greeting",
             fallback: "Hola, cuéntame tu situación y te recomiendo abogados de LexOne que pueden ayudarte.")))
         self.tableView.reloadData()
@@ -99,6 +108,10 @@ final class AgentChatPage: UIViewController {
         // The input bar follows keyboardLayoutGuide; IQKeyboardManager would also move the view.
         self.previousKeyboardManagerState = IQKeyboardManager.shared.enable
         IQKeyboardManager.shared.enable = false
+        if self.isHomeTab {
+            self.routePendingClientNotification()
+            self.refreshBellDot()
+        }
     }
 
     override func viewWillDisappear(_ animated: Bool) {
@@ -126,6 +139,22 @@ final class AgentChatPage: UIViewController {
 
         headerView.addSubview(backButton)
         headerView.addSubview(titleLbl)
+        backButton.isHidden = isHomeTab
+        if isHomeTab {
+            // Same selector name as the other home screens so refreshBellDot() finds it.
+            let bell = UIButton(type: .system)
+            bell.setImage(UIImage(systemName: "bell"), for: .normal)
+            bell.tintColor = .white
+            bell.addTarget(self, action: #selector(notificationBtnTapped(_:)), for: .touchUpInside)
+            bell.translatesAutoresizingMaskIntoConstraints = false
+            headerView.addSubview(bell)
+            NSLayoutConstraint.activate([
+                bell.trailingAnchor.constraint(equalTo: headerView.trailingAnchor, constant: -12),
+                bell.centerYAnchor.constraint(equalTo: backButton.centerYAnchor),
+                bell.widthAnchor.constraint(equalToConstant: 36),
+                bell.heightAnchor.constraint(equalToConstant: 36),
+            ])
+        }
         NSLayoutConstraint.activate([
             headerView.topAnchor.constraint(equalTo: view.topAnchor),
             headerView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
@@ -141,6 +170,37 @@ final class AgentChatPage: UIViewController {
             titleLbl.centerYAnchor.constraint(equalTo: backButton.centerYAnchor),
             titleLbl.leadingAnchor.constraint(greaterThanOrEqualTo: backButton.trailingAnchor, constant: 8),
         ])
+    }
+
+    private func buildBannerStrip() {
+        bannerStrip.translatesAutoresizingMaskIntoConstraints = false
+        bannerStrip.clipsToBounds = true
+        bannerStrip.onOpen = { [weak self] url in self?.openInAppBrowser(url) }
+        view.addSubview(bannerStrip)
+        let height = bannerStrip.heightAnchor.constraint(equalToConstant: 0)
+        bannerHeight = height
+        NSLayoutConstraint.activate([
+            bannerStrip.topAnchor.constraint(equalTo: headerView.bottomAnchor),
+            bannerStrip.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            bannerStrip.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            height,
+        ])
+    }
+
+    /// Admin banners (Admin → Banners) at the top of the client home; collapsed when there are none.
+    private func loadBanners() {
+        AppConfig.banners { [weak self] banners in
+            guard let self = self else { return }
+            self.bannerHeight?.constant = banners.isEmpty ? 0 : HomeBannerStrip.height
+            self.bannerStrip.show(banners)
+            UIView.animate(withDuration: 0.2) { self.view.layoutIfNeeded() }
+        }
+    }
+
+    @objc func notificationBtnTapped(_ sender: Any) {
+        let feed = NotificationsFeedPage()
+        feed.hidesBottomBarWhenPushed = true
+        self.navigationController?.pushViewController(feed, animated: true)
     }
 
     private func buildInputBar() {
@@ -196,7 +256,7 @@ final class AgentChatPage: UIViewController {
         tableView.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(tableView)
         NSLayoutConstraint.activate([
-            tableView.topAnchor.constraint(equalTo: headerView.bottomAnchor),
+            tableView.topAnchor.constraint(equalTo: bannerStrip.bottomAnchor),
             tableView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             tableView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
             tableView.bottomAnchor.constraint(equalTo: inputBar.topAnchor),

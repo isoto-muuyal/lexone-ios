@@ -35,6 +35,9 @@ class LoginPage: UIViewController ,UITextFieldDelegate,ASAuthorizationController
     
     @IBOutlet var arrowIcon: UIImageView!
     @IBOutlet var googleBtn: UIButton!
+    /// "Solicitar certificación": link set by the admin; hidden until one is configured.
+    private let certificationBtn = UIButton(type: .system)
+    private var certificationURL: URL?
     var login_type = String()
     var login_id = String()
     var isAgree = false
@@ -48,6 +51,10 @@ class LoginPage: UIViewController ,UITextFieldDelegate,ASAuthorizationController
     }
     override func viewDidLayoutSubviews() {
         self.scrollView.contentSize = CGSize.init(width: FULL_WIDTH, height: self.signupLbl.frame.origin.y+50)
+        if self.certificationURL != nil {
+            self.certificationBtn.frame = CGRect(x: 20, y: self.signupLbl.frame.maxY + 16, width: FULL_WIDTH - 40, height: 44)
+            self.scrollView.contentSize.height = self.certificationBtn.frame.maxY + 30
+        }
         self.navigationView.bottomRadius()
         self.checkRTL()
         
@@ -90,7 +97,31 @@ class LoginPage: UIViewController ,UITextFieldDelegate,ASAuthorizationController
         }
     }
     //initial setup
+    private func setupCertificationButton() {
+        certificationBtn.setTitle(Utility.shared.localized("request_certification", fallback: "Solicitar certificación"), for: .normal)
+        certificationBtn.setTitleColor(PRIMARY_COLOR, for: .normal)
+        certificationBtn.titleLabel?.font = subBold
+        certificationBtn.layer.cornerRadius = 10
+        certificationBtn.layer.borderWidth = 1.5
+        certificationBtn.layer.borderColor = PRIMARY_COLOR?.cgColor
+        certificationBtn.isHidden = true
+        certificationBtn.addTarget(self, action: #selector(certificationTapped), for: .touchUpInside)
+        scrollView.addSubview(certificationBtn)
+        AppConfig.certificationURL { [weak self] url in
+            guard let self = self else { return }
+            self.certificationURL = url
+            self.certificationBtn.isHidden = url == nil
+            self.view.setNeedsLayout()
+        }
+    }
+
+    @objc private func certificationTapped() {
+        guard let url = certificationURL else { return }
+        openInAppBrowser(url)
+    }
+
     func initialSetup() {
+        self.setupCertificationButton()
         self.scrollView.contentInsetAdjustmentBehavior = .never        
         self.navigationController?.navigationBar.isHidden = true
         self.navigationView.backgroundColor = PRIMARY_COLOR

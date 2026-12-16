@@ -439,6 +439,21 @@ class BaseAPI: NSObject {
             }
     }
 
+    /// Multipart upload (one file in the "file" field) against the web API. Same auth/401 behaviour.
+    public func uploadWebFile(subURl: String, data: Data, fileName: String, mimeType: String, timeout: TimeInterval = 120, onComplete: @escaping (Result<Data, Error>) -> Void) {
+        guard let url = URL(string: WEB_API_BASE_URL + subURl) else {
+            onComplete(.failure(URLError(.badURL)))
+            return
+        }
+        AF.upload(multipartFormData: { form in
+            form.append(data, withName: "file", fileName: fileName, mimeType: mimeType)
+        }, to: url, method: .post, headers: self.webHeaders(), requestModifier: { $0.timeoutInterval = timeout })
+            .validate(statusCode: 200..<300)
+            .responseData { response in
+                self.completeWeb(url: url, response: response, onComplete: onComplete)
+            }
+    }
+
     private func sendWebJSON(method: HTTPMethod, subURl: String, body: [String: Any], timeout: TimeInterval, onComplete: @escaping (Result<Data, Error>) -> Void) {
         guard let url = URL(string: WEB_API_BASE_URL + subURl) else {
             onComplete(.failure(URLError(.badURL)))
