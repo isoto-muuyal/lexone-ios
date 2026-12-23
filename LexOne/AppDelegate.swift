@@ -132,7 +132,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate,UNUserNotificationCenterDe
         var viewController = UIViewController()
         if LocalDefault.shared.userID() != nil{
             Utility.shared.updateProfile()
-            viewController = TabBarClass()
+            viewController = LocalDefault.shared.requiresPasswordChange() ? RequiredPasswordChangePage() : TabBarClass()
         }else{
             LocalDefault().setRole(type: "user")
             viewController = LoginPage()

@@ -1,4 +1,7 @@
 # Mobile Backlog
+
+> **Historical reference:** This file is retained for context. The active cross-platform backlog is [GitHub Project #6](https://github.com/users/isoto-muuyal/projects/6); check it for current priorities and status.
+
 Status: Updated on 2026-08-05 — synchronized completed items and next steps to avoid rework.
 
 # Mobile Backlog — Replicate Web (Tasker/Lawyer) Features in LexOneAndroid / LexOneIOS

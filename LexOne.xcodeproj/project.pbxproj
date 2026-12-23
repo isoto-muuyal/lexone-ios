@@ -17,6 +17,7 @@
 		1B52FC0F2F9931CC002B22CD /* AcceptCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4014E842280E993900F5DE77 /* AcceptCell.swift */; };
 		1B52FC102F9931CC002B22CD /* PortfolioCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4014E87E280E993A00F5DE77 /* PortfolioCell.swift */; };
 		1B52FC112F9931CC002B22CD /* LoginModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4014E794280E993800F5DE77 /* LoginModel.swift */; };
+		1B52FC5A2F9931CC002B22CD /* RequiredPasswordChangePage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4014E7B02F9931CC002B22CD /* RequiredPasswordChangePage.swift */; };
 		1B52FC122F9931CC002B22CD /* Constant.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4014E78A280E993800F5DE77 /* Constant.swift */; };
 		1B52FC132F9931CC002B22CD /* ProfessionalServiceCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4014E7D6280E993900F5DE77 /* ProfessionalServiceCell.swift */; };
 		1B52FC142F9931CC002B22CD /* chatsModal.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4014E81D280E993900F5DE77 /* chatsModal.swift */; };
@@ -309,6 +310,7 @@
 		4014E797280E993800F5DE77 /* SignupPage.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = SignupPage.xib; sourceTree = "<group>"; };
 		4014E799280E993800F5DE77 /* LoginPage.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = LoginPage.xib; sourceTree = "<group>"; };
 		4014E79A280E993800F5DE77 /* LoginPage.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LoginPage.swift; sourceTree = "<group>"; };
+		4014E7B02F9931CC002B22CD /* RequiredPasswordChangePage.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RequiredPasswordChangePage.swift; sourceTree = "<group>"; };
 		4014E79C280E993800F5DE77 /* TaskerSignup.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = TaskerSignup.xib; sourceTree = "<group>"; };
 		4014E79D280E993800F5DE77 /* TaskerSignup.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TaskerSignup.swift; sourceTree = "<group>"; };
 		4014E79F280E993800F5DE77 /* ForgotPage.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ForgotPage.swift; sourceTree = "<group>"; };
@@ -718,6 +720,7 @@
 			children = (
 				4014E799280E993800F5DE77 /* LoginPage.xib */,
 				4014E79A280E993800F5DE77 /* LoginPage.swift */,
+				4014E7B02F9931CC002B22CD /* RequiredPasswordChangePage.swift */,
 			);
 			path = LoginPage;
 			sourceTree = "<group>";
@@ -2187,6 +2190,7 @@
 				1B52FC422F9931CC002B22CD /* MyServicesModel.swift in Sources */,
 				1B52FC432F9931CC002B22CD /* MapPage.swift in Sources */,
 				1B52FC442F9931CC002B22CD /* LoginPage.swift in Sources */,
+				1B52FC5A2F9931CC002B22CD /* RequiredPasswordChangePage.swift in Sources */,
 				1B52FC452F9931CC002B22CD /* SwiftGoogleTranslate.swift in Sources */,
 				1B52FC462F9931CC002B22CD /* SearchCell.swift in Sources */,
 				1B52FC472F9931CC002B22CD /* RequestCell.swift in Sources */,

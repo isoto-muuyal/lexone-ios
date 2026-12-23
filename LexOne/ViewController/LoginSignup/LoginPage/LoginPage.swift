@@ -400,6 +400,7 @@ class LoginPage: UIViewController ,UITextFieldDelegate,ASAuthorizationController
                 let login = try jsonDecoder.decode(LoginModel.self, from: response.data!)
                 if login.status_code == 200{
                     LocalDefault.shared.setUser(data: response.data!)
+                    LocalDefault.shared.setPasswordChangeRequired(login.must_change_password == true)
                     LocalDefault.shared.setUser(id: login.user_id!)
                     LocalDefault.shared.setAccess(token: login.access_token!)
                     Utility.shared.updateProfile()
@@ -407,8 +408,8 @@ class LoginPage: UIViewController ,UITextFieldDelegate,ASAuthorizationController
                     if let appDelegate = UIApplication.shared.delegate as? AppDelegate {
                         appDelegate.setInitialViewController()
                     }
-                }else if login.status_code == 400{
-                    Utility.shared.serverAlert(msg: login.message!)
+                }else if let message = login.message, !message.isEmpty {
+                    Utility.shared.serverAlert(msg: message)
                 }
             }catch{
             }

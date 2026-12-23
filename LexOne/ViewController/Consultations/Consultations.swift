@@ -46,10 +46,29 @@ struct ConsultationThreadResponse: Decodable {
     let messages: [ConsultationMessageItem]?
 }
 
-struct ConsultationCreateResponse: Decodable {
+/// The API uses `message` as an object on success and a string on errors.
+struct ConsultationSendResponse: Decodable {
     let status_code: Int?
-    let message: String?
     let consultation: ConsultationItem?
+    let messageItem: ConsultationMessageItem?
+    let errorMessage: String?
+
+    private enum CodingKeys: String, CodingKey {
+        case status_code, consultation, message
+    }
+
+    init(from decoder: Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        status_code = try values.decodeIfPresent(Int.self, forKey: .status_code)
+        consultation = try values.decodeIfPresent(ConsultationItem.self, forKey: .consultation)
+        if let text = try? values.decode(String.self, forKey: .message) {
+            errorMessage = text
+            messageItem = nil
+        } else {
+            messageItem = try? values.decode(ConsultationMessageItem.self, forKey: .message)
+            errorMessage = nil
+        }
+    }
 }
 
 enum ConsultationsText {
@@ -373,18 +392,20 @@ final class ConsultationThreadPage: UIViewController {
             self.isSending = false
             switch result {
             case .success(let data):
-                if self.consultationId == nil,
-                   let created = try? JSONDecoder().decode(ConsultationCreateResponse.self, from: data),
-                   created.status_code == 200 {
-                    self.consultationId = created.consultation?.consultation_id
+                guard let response = try? JSONDecoder().decode(ConsultationSendResponse.self, from: data) else {
+                    self.showCalendarMessage(nil)
+                    self.sendBtn.isEnabled = true
+                    return
                 }
-                let status = try? JSONDecoder().decode(CalendarStatusResponse.self, from: data)
-                if status?.status_code == 200 {
+                if response.status_code == 200 {
+                    if self.consultationId == nil {
+                        self.consultationId = response.consultation?.consultation_id
+                    }
                     self.textView.text = ""
                     self.textViewDidChange(self.textView)
                     self.load()
                 } else {
-                    self.showCalendarMessage(status?.message)
+                    self.showCalendarMessage(response.errorMessage)
                     self.sendBtn.isEnabled = true
                 }
             case .failure(let error):

@@ -158,12 +158,22 @@ class LocalDefault: NSObject {
         }
         return nil
     }
+    func requiresPasswordChange() -> Bool {
+        if UserDefaults.standard.bool(forKey: "must_change_password") { return true }
+        guard let data = userInfo(),
+              let payload = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return false }
+        return payload["must_change_password"] as? Bool == true
+    }
+    func setPasswordChangeRequired(_ required: Bool) {
+        UserDefaults.standard.set(required, forKey: "must_change_password")
+    }
     //MARK: Logout
     func logOut()  {
         UserDefaults.standard.removeObject(forKey: "user_role")
         UserDefaults.standard.removeObject(forKey: "current_user_id")
         UserDefaults.standard.removeObject(forKey: "user_role")
         UserDefaults.standard.removeObject(forKey: "current_user_info")
+        UserDefaults.standard.removeObject(forKey: "must_change_password")
         if let myDelegate = UIApplication.shared.delegate as? AppDelegate {
             myDelegate.setInitialViewController()
         }

@@ -1,5 +1,8 @@
 # LexOne Backlog (canonical, story-tracked)
 
+> **Historical reference:** This backlog is retained for context. The active cross-platform backlog is [GitHub Project #6](https://github.com/users/isoto-muuyal/projects/6); check it for current priorities and status.
+
+
 Each story has an id, description, and status. This file is the source of
 truth for status going forward — `APIBacklog.md` (technical endpoint specs)
 and `MobileBacklog.MD` (mobile-specific detail) remain as reference detail

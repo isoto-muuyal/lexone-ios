@@ -12,6 +12,7 @@ struct LoginModel : Codable {
     let message : String?
     let account_exists : String?
     let new_account : String?
+	let must_change_password : Bool?
 
 	enum CodingKeys: String, CodingKey {
 		case rating = "rating"
@@ -25,6 +26,7 @@ struct LoginModel : Codable {
         case message = "message"
         case account_exists = "account_exists"
         case new_account = "new_account"
+		case must_change_password = "must_change_password"
 	}
 
 	init(from decoder: Decoder) throws {
@@ -40,5 +42,6 @@ struct LoginModel : Codable {
         message = try values.decodeIfPresent(String.self, forKey: .message)
         account_exists = try values.decodeIfPresent(String.self, forKey: .account_exists)
         new_account = try values.decodeIfPresent(String.self, forKey: .new_account)
+		must_change_password = try values.decodeIfPresent(Bool.self, forKey: .must_change_password)
 	}
 }

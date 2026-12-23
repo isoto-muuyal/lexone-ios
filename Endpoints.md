@@ -1,5 +1,8 @@
 # LexOne New Endpoints Reference
 
+> **Superseded reference:** The canonical endpoint contracts for all platforms are maintained in [LexOneWeb-API/Endpoints.md](../LexOneWeb-API/Endpoints.md). This older snapshot is retained for historical context; verify routes and payloads against the canonical contract and current API source.
+
+
 Documents the endpoints added for the **Despacho (legal office) accounts** and
 **Cases sharing/creation** work. All routes are prefixed with
 `/web/api/v1` (i.e. `${REACT_APP_BASE_URL}/web/api/v1/...`).
